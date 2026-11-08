@@ -40,7 +40,6 @@ export const metadata: Metadata = {
     title: "Surya | Portfolio",
     description: "Personal portfolio of Surya Jagad Sasena. Business Administration student focused on data, management information systems, and web.",
     images: ["/images/hero.jpg"],
-    creator: "@jssenaa",
   },
   icons: {
     icon: "/images/hero.jpg",

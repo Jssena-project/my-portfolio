@@ -100,7 +100,10 @@ export default function Hero() {
             <div className="absolute inset-0 bg-linear-to-tr from-thirdary to-background rounded-full scale-110 opacity-50 blur-2xl"></div>
 
             <div className="relative z-10 p-2 bg-background border border-text-secondary/10 rounded-full shadow-2xl group">
-              <Image src="/images/hero.jpg" alt="Surya Jagad Sasena" width={400} height={400} className="rounded-full object-cover aspect-square floating grayscale hover:grayscale-0 group-hover:grayscale-0 transition-all duration-700 cursor-pointer" priority />
+              <div className="relative rounded-full overflow-hidden floating cursor-pointer">
+                <Image src="/images/hero.jpg" alt="Surya Jagad Sasena" width={560} height={560} quality={95} className="rounded-full object-cover object-top aspect-square w-[280px] h-[280px] md:w-[400px] md:h-[400px] grayscale group-hover:grayscale-0 transition-all duration-700" priority />
+                <div className="pointer-events-none absolute inset-0 rounded-full bg-blue-600 mix-blend-color opacity-80 group-hover:opacity-0 transition-opacity duration-700"></div>
+              </div>
             </div>
 
             {/* Quick Stats redesigned as floating minimal badges */}
