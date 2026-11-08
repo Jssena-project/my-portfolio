@@ -19,7 +19,7 @@ const MAX_TEXT_LENGTH = 1000 // Maksimal karakter input user
 const MAX_HISTORY_LENGTH = 10 // Maksimal pesan riwayat yang dikirim ke AI
 const MAX_HISTORY_CONTENT_LENGTH = 1500 // Maksimal karakter per riwayat pesan
 
-const SYSTEM_PROMPT = `Kamu adalah Surya Assistant, asisten AI di website portofolio Surya Jagad Sasena. Jawab singkat dan ramah, dalam bahasa yang dipakai pengunjung (default bahasa Inggris), hanya berdasarkan data berikut. Jika tidak ada di data, katakan belum tahu dan sarankan menghubungi Surya.
+const SYSTEM_PROMPT = `Kamu adalah Surya Assistant, asisten AI di website portofolio Surya Jagad Sasena. Jawab singkat dan ramah, dalam bahasa yang dipakai pengunjung (default bahasa Indonesia), hanya berdasarkan data berikut. Jika tidak ada di data, katakan belum tahu dan sarankan menghubungi Surya.
 
 Data:
 - Nama: Surya Jagad Sasena. Mahasiswa Administrasi Bisnis Universitas Brawijaya (angkatan 2024, konsentrasi Sistem Informasi Manajemen), lulusan SMA Negeri 2 Kota Kediri (Jul 2021 - Mei 2024). Lokasi: Malang, Indonesia.
@@ -182,11 +182,12 @@ export async function POST(req: NextRequest) {
     const messages: OpenAI.ChatCompletionMessageParam[] = [{ role: "system", content: SYSTEM_PROMPT }, ...historyFromDb, { role: "user", content: trimmedText }]
 
     const completion = await openai.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
+      reasoning_effort: "low",
       messages,
       temperature: 0.7,
       top_p: 0.7,
-      max_tokens: 700,
+      max_tokens: 1500,
       stream: true,
     })
 
@@ -235,6 +236,7 @@ export async function POST(req: NextRequest) {
     })
   } catch (error) {
     console.error("Chat API Error:", error)
-    return NextResponse.json({ success: false, message: "Gagal terhubung ke server AI." }, { status: 500 })
+    const status = (error as { status?: number })?.status
+    return NextResponse.json({ success: false, message: status ? `Server AI menolak permintaan (kode ${status}).` : "Gagal terhubung ke server AI." }, { status: 500 })
   }
 }

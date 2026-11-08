@@ -40,7 +40,7 @@ export default function Contact() {
       {
         id: "welcome-msg",
         sender: "bot",
-        text: "Hi! I am Surya's AI assistant. Ask me anything about his experience, projects, or how to reach him.",
+        text: "Halo! Saya asisten AI Surya. Tanya apa saja soal pengalaman, proyek, atau cara menghubunginya.",
         timestamp: new Date()
       }
     ])
@@ -162,7 +162,7 @@ export default function Contact() {
       setChatMessages(prev => [...prev, {
         id: (Date.now() + 1).toString(),
         sender: "bot",
-        text: "Maaf, terjadi kesalahan koneksi atau server AI.",
+        text: error instanceof Error ? error.message : "Maaf, terjadi kesalahan koneksi atau server AI.",
         timestamp: new Date()
       }])
     } finally {
@@ -191,12 +191,12 @@ export default function Contact() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Google Maps Embed */}
             <div className="bg-background border border-text-secondary/20 rounded-3xl overflow-hidden h-[400px] lg:h-auto min-h-[400px] shadow-xl hover:border-text-primary transition-colors duration-500 relative group">
-              <div className="absolute top-4 left-4 z-10 bg-background/90 backdrop-blur-md px-4 py-2 rounded-xl border border-text-secondary/20 shadow-lg pointer-events-none">
-                <p className="text-sm font-bold text-text-primary">📍 Universitas Brawijaya</p>
-                <p className="text-xs font-medium text-text-secondary">Malang, East Java</p>
+              <div className="absolute top-4 right-4 z-10 bg-background/90 backdrop-blur-md px-4 py-2 rounded-xl border border-text-secondary/20 shadow-lg pointer-events-none">
+                <p className="text-sm font-bold text-text-primary">📍 Fakultas Ilmu Administrasi</p>
+                <p className="text-xs font-medium text-text-secondary">Universitas Brawijaya, Malang</p>
               </div>
               <iframe
-                src="https://maps.google.com/maps?q=Universitas%20Brawijaya%2C%20Malang&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                src="https://maps.google.com/maps?q=Fakultas%20Ilmu%20Administrasi%20Universitas%20Brawijaya%2C%20Malang&t=&z=15&ie=UTF8&iwloc=&output=embed"
                 className="w-full h-full border-0 grayscale hover:grayscale-0 transition-all duration-700"
                 allowFullScreen
                 loading="lazy"
@@ -415,7 +415,7 @@ export default function Contact() {
                 type="text" 
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
-                placeholder="Ask me anything..." 
+                placeholder="Tanya apa saja..." 
                 className="flex-1 bg-thirdary/30 border border-text-secondary/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-text-primary text-text-primary font-medium transition-colors"
                 disabled={isChatLoading}
               />

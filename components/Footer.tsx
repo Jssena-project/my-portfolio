@@ -10,16 +10,6 @@ export default function Footer() {
           <p className="text-sm font-medium text-text-secondary">
             &copy; {currentYear} Surya Jagad Sasena. All rights reserved.
           </p>
-          <p className="text-xs font-medium text-text-secondary/70 mt-1">
-            Built with Next.js & Tailwind CSS
-          </p>
-          <p className="text-xs font-medium text-text-secondary/70 mt-1">
-            Design based on{" "}
-            <a href="https://github.com/RyHarJr/portofoliov2" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-text-primary transition-colors">
-              portofoliov2
-            </a>{" "}
-            by RyHarJr (MIT License)
-          </p>
         </div>
         <div className="flex flex-wrap justify-center items-center gap-6">
           <a href="https://github.com/Jissena" target="_blank" rel="noopener noreferrer" className="text-text-secondary hover:text-text-primary transition-colors text-xs font-bold uppercase tracking-widest">

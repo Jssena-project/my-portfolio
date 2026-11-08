@@ -42,14 +42,14 @@ export default function About() {
               <div className="flex flex-col">
                 <Fade>
                   <h4 className="text-lg md:text-xl font-bold text-text-primary mb-4 flex items-center border-b border-text-secondary/20 pb-4">Who Am I</h4>
-                  <p className="text-base text-text-secondary leading-relaxed font-medium">I am a Business Administration student at Universitas Brawijaya, majoring in Management Information Systems. I am experienced in data entry, data analysis basics, and event operations, and I enjoy building simple web tools.</p>
+                  <p className="text-base text-text-secondary leading-relaxed font-medium">Saya mahasiswa Administrasi Bisnis di Universitas Brawijaya dengan konsentrasi Sistem Informasi Manajemen. Saya berpengalaman di data entry, dasar-dasar analisis data, dan operasional acara, serta suka membuat website sederhana yang berguna.</p>
                 </Fade>
               </div>
               
               <div className="flex flex-col">
                 <Fade>
                   <h4 className="text-lg md:text-xl font-bold text-text-primary mb-4 flex items-center border-b border-text-secondary/20 pb-4">My Approach</h4>
-                  <p className="text-base text-text-secondary leading-relaxed font-medium">I aim for work that is accurate, organized, and easy for others to understand, from a clean spreadsheet to a clear dashboard.</p>
+                  <p className="text-base text-text-secondary leading-relaxed font-medium">Saya berusaha menghasilkan pekerjaan yang akurat, rapi, dan mudah dipahami orang lain, mulai dari spreadsheet yang bersih sampai dashboard yang jelas.</p>
                 </Fade>
               </div>
             </div>
@@ -83,8 +83,8 @@ export default function About() {
 
                 <FadeLeft delay={0.4}>
                   <div className="flex flex-col p-2 -m-2 rounded-xl transition-colors duration-300 hover:bg-thirdary/40">
-                    <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">High School</span>
-                    <span className="text-base font-semibold text-text-primary">SMA Negeri 2 Kota Kediri</span>
+                    <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">Major</span>
+                    <span className="text-base font-semibold text-text-primary">Management Information Systems</span>
                   </div>
                 </FadeLeft>
 
