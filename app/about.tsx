@@ -84,7 +84,7 @@ export default function About() {
                 <FadeLeft delay={0.4}>
                   <div className="flex flex-col p-2 -m-2 rounded-xl transition-colors duration-300 hover:bg-thirdary/40">
                     <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">Major</span>
-                    <span className="text-base font-semibold text-text-primary">Management Information Systems</span>
+                    <span className="text-base font-semibold text-text-primary">Business Administration</span>
                   </div>
                 </FadeLeft>
 

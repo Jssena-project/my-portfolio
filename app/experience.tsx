@@ -1,6 +1,7 @@
 "use client"
-import { useRef } from "react"
-import Image from "next/image"
+import { useRef, useState } from "react"
+import Protected from "@/components/Protected"
+import CertLightbox from "@/components/CertLightbox"
 import { motion, useScroll, useSpring } from "framer-motion"
 import FadeDown from "@/components/animations/FadeDown"
 
@@ -20,7 +21,6 @@ const experiences: ExperienceItem[] = [
       "Managed the operational and logistical needs of the event.",
       "Served as the Zoom administrator, setting up and managing the Zoom sessions so the online program ran smoothly.",
       "Coordinated with cross-division committees throughout preparation and execution.",
-      "Ensured the event ran smoothly according to the rundown and schedule.",
     ], skills: ["Zoom", "Operations", "Event Support"], certificate: "/images/certs/english-parade.jpg" },
   { id: 2, company: "Lingkarpreneur", role: "Staff Creative", date: "Committee", description: "Handled creative and content needs for entrepreneurship activities.", skills: ["Creative", "Content"] },
   { id: 3, company: "Rakamin", role: "Intern", date: "Internship", description: "Worked through a hands-on, case-based internship program using real business data.", skills: ["Data", "Case Study"] },
@@ -30,6 +30,7 @@ const experiences: ExperienceItem[] = [
 
 export default function Experience() {
   const containerRef = useRef<HTMLDivElement>(null)
+  const [cert, setCert] = useState<{ src: string; title: string } | null>(null)
 
   // Track scroll position of the entire section
   const { scrollYProgress } = useScroll({
@@ -87,16 +88,17 @@ export default function Experience() {
                 </div>
 
                 {exp.certificate && (
-                  <a href={exp.certificate} target="_blank" rel="noopener noreferrer" className="mt-8 block w-full max-w-sm group/cert">
+                  <button type="button" onClick={() => setCert({ src: exp.certificate as string, title: `${exp.role}, ${exp.company}` })} className="mt-8 block w-full max-w-sm text-left cursor-zoom-in group/cert">
                     <p className="text-xs font-bold tracking-widest text-text-secondary uppercase mb-3">Certificate</p>
-                    <Image src={exp.certificate} alt={`Certificate, ${exp.company}`} width={1200} height={848} className="w-full h-auto rounded-xl border border-text-secondary/20 group-hover/cert:border-text-primary/40 transition-colors" />
-                  </a>
+                    <Protected src={exp.certificate} alt={`Certificate, ${exp.company}`} width={1200} height={848} className="w-full h-auto rounded-xl border border-text-secondary/20 group-hover/cert:border-text-primary/40 transition-colors" />
+                  </button>
                 )}
               </div>
             </motion.div>
           )
         })}
       </div>
+      {cert && <CertLightbox images={[cert.src]} title={cert.title} onClose={() => setCert(null)} />}
     </section>
   )
 }

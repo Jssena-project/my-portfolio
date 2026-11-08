@@ -12,7 +12,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://surya-portfolio.vercel.app"),
   title: {
-    default: "Surya | Portfolio",
+    default: "Surya Portfolio",
     template: "%s | Surya Portfolio",
   },
   description: "Personal portfolio of Surya Jagad Sasena. Business Administration student focused on data, management information systems, and web.",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     url: "/",
-    title: "Surya | Portfolio",
+    title: "Surya Portfolio",
     description: "Personal portfolio of Surya Jagad Sasena. Business Administration student focused on data, management information systems, and web.",
     siteName: "Surya Portfolio",
     images: [
@@ -37,14 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Surya | Portfolio",
+    title: "Surya Portfolio",
     description: "Personal portfolio of Surya Jagad Sasena. Business Administration student focused on data, management information systems, and web.",
     images: ["/images/hero.jpg"],
-  },
-  icons: {
-    icon: "/images/hero.jpg",
-    shortcut: "/images/hero.jpg",
-    apple: "/images/hero.jpg",
   },
   alternates: {
     canonical: "/",

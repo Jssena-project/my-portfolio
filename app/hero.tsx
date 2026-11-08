@@ -63,7 +63,7 @@ export default function Hero() {
             </div>
 
             <div className="max-w-xl mt-4">
-              <p className="text-text-secondary text-base md:text-lg leading-relaxed font-medium">Halo! Saya suka mengubah data yang berantakan menjadi jawaban yang jelas, dan membuat tool kecil yang mempermudah pekerjaan. Bagi saya, setiap proyek adalah kesempatan untuk membuat sesuatu yang berguna.</p>
+              <p className="text-text-secondary text-base md:text-lg leading-relaxed font-medium">Mahasiswa Administrasi Bisnis Universitas Brawijaya (konsentrasi Sistem Informasi Manajemen) yang terbiasa mengolah data dengan Excel, SQL, dan Power BI, serta berpengalaman di data entry dan koordinasi acara. Siap membantu tim dengan kerja yang rapi, akurat, dan tepat waktu.</p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 mt-8">
@@ -101,8 +101,7 @@ export default function Hero() {
 
             <div className="relative z-10 p-2 bg-background border border-text-secondary/10 rounded-full shadow-2xl group">
               <div className="relative rounded-full overflow-hidden floating cursor-pointer">
-                <Image src="/images/hero.jpg" alt="Surya Jagad Sasena" width={560} height={560} quality={95} className="rounded-full object-cover object-top aspect-square w-[280px] h-[280px] md:w-[400px] md:h-[400px] grayscale group-hover:grayscale-0 transition-all duration-700" priority />
-                <div className="pointer-events-none absolute inset-0 rounded-full bg-blue-600 mix-blend-color opacity-80 group-hover:opacity-0 transition-opacity duration-700"></div>
+                <Image src="/images/hero.jpg" alt="Surya Jagad Sasena" width={1200} height={1200} quality={95} className="rounded-full object-cover object-top aspect-square w-[280px] h-[280px] md:w-[400px] md:h-[400px] group-hover:grayscale transition-all duration-700" priority />
               </div>
             </div>
 
@@ -151,26 +150,26 @@ const socialMediaList = [
 
 const quickStatsList = [
   {
-    message: "UB Business Administration",
+    message: "Data Entry & Analysis",
     icon: (
-      <svg className="w-5 md:w-6 text-text-background" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-        <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+      <svg className="w-5 md:w-6 text-text-background" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+        <path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" />
       </svg>
     ),
   },
   {
-    message: "Excel Main Tool",
+    message: "Excel, SQL & Power BI",
     icon: (
-      <svg className="w-5 md:w-6 text-text-background" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-        <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m8 8-4 4 4 4m8 0 4-4-4-4m-2-3-4 14" />
+      <svg className="w-5 md:w-6 text-text-background" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" />
       </svg>
     ),
   },
   {
-    message: "4th Place Business Model Canvas",
+    message: "Event Operations",
     icon: (
-      <svg className="w-5 md:w-6 text-text-background" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-        <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 12V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5M5 12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2M5 12h14m-7 4v3m-4 0h8" />
+      <svg className="w-5 md:w-6 text-text-background" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+        <path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="m9 16 2 2 4-4" />
       </svg>
     ),
   },

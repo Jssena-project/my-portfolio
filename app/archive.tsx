@@ -3,9 +3,10 @@ import { useState } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence } from "motion/react"
 import FadeDown from "@/components/animations/FadeDown"
+import CertLightbox from "@/components/CertLightbox"
 
 type Key = "projects" | "certificates" | "awards"
-type Item = { title: string; sub: string; date?: string; img?: string }
+type Item = { title: string; sub: string; date?: string; img?: string; imgs?: string[] }
 
 const data: Record<Key, Item[]> = {
   projects: [
@@ -14,7 +15,7 @@ const data: Record<Key, Item[]> = {
     { title: "Finance Notes Website", sub: "Web", img: "/images/finance.jpg" },
   ],
   certificates: [
-    { title: "Bootcamp Data Analyst", sub: "Karirnex by PT Ebiz Karisma Internasional, Intermediate", date: "2, 4, 7 & 9 Sep 2026", img: "/images/certs/karirnex.jpg" },
+    { title: "Bootcamp Data Analyst", sub: "Karirnex by PT Ebiz Karisma Internasional, Intermediate", date: "2, 4, 7 & 9 Sep 2026", img: "/images/certs/karirnex.jpg", imgs: ["/images/certs/karirnex.jpg", "/images/certs/karirnex-2.jpg"] },
     { title: "Excel Dashboard for Beginners", sub: "Simplilearn SkillUP", date: "6 Nov 2026", img: "/images/certs/excel-dashboard.jpg" },
     { title: "Data Analyst Course", sub: "RevoU", date: "Ongoing" },
   ],
@@ -30,6 +31,7 @@ function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
   return (
     <div
       className="relative w-full max-w-[280px] aspect-4/3 mx-auto cursor-pointer select-none"
+      onContextMenu={(e) => e.preventDefault()}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onClick={() => setMenu((m) => !m)}
@@ -48,7 +50,7 @@ function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
           transition={{ type: "spring", stiffness: 200, damping: 20 }}
         >
           {it.img ? (
-            <Image src={it.img} alt={it.title} fill sizes="280px" className="object-cover" />
+            <Image src={it.img} alt={it.title} fill sizes="280px" draggable={false} className="object-cover pointer-events-none" />
           ) : (
             <div className="w-full h-full grid place-items-center p-2 text-center text-[11px] font-bold text-text-primary bg-text-secondary/15">{it.title}</div>
           )}
@@ -90,14 +92,10 @@ function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
 }
 
 export default function Archive() {
-  const [tab, setTab] = useState<Exclude<Key, "projects">>("certificates")
+  const [tab, setTab] = useState<Key>("certificates")
   const [zoom, setZoom] = useState<Item | null>(null)
 
   const explore = (k: Key) => {
-    if (k === "projects") {
-      document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })
-      return
-    }
     setTab(k)
     document.getElementById("archive-list")?.scrollIntoView({ behavior: "smooth", block: "center" })
   }
@@ -107,20 +105,21 @@ export default function Archive() {
       <FadeDown>
         <div className="max-w-7xl mx-auto px-6 md:px-12 mb-16 w-full text-left">
           <h2 className="text-sm font-bold tracking-[0.2em] text-text-secondary uppercase mb-4">Archive</h2>
-          <h3 className="text-4xl md:text-5xl lg:text-6xl font-black text-text-primary tracking-tighter">Certificates & Awards</h3>
+          <h3 className="text-4xl md:text-5xl lg:text-6xl font-black text-text-primary tracking-tighter">Certificates, Projects & Awards</h3>
           <p className="mt-4 text-text-secondary font-medium max-w-xl">Arahkan kursor ke folder untuk melihat isinya. Klik untuk membuka menu, atau klik dua kali untuk langsung melihat semuanya.</p>
         </div>
       </FadeDown>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 px-6 md:px-12 mb-20">
-        {(Object.keys(data) as Key[]).map((k) => (
+        {(["certificates", "projects", "awards"] as Key[]).map((k) => (
           <Folder key={k} k={k} onExplore={explore} />
         ))}
       </div>
 
       <div id="archive-list" className="px-6 md:px-12">
-        <div className="inline-flex p-1 rounded-2xl border border-text-secondary/20 bg-text-secondary/5 mb-8">
-          {(["certificates", "awards"] as const).map((t) => (
+        <div className="flex justify-center mb-8">
+        <div className="inline-flex p-1 rounded-2xl border border-text-secondary/20 bg-text-secondary/5">
+          {(["certificates", "projects", "awards"] as const).map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
@@ -130,16 +129,17 @@ export default function Archive() {
             </button>
           ))}
         </div>
-        <div className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4">
+        </div>
+        <div className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 w-fit max-w-full mx-auto">
           {data[tab].map((it) => (
             <button
               key={it.title}
-              onClick={() => it.img && setZoom(it)}
-              className={`snap-start shrink-0 w-[300px] md:w-[360px] text-left rounded-2xl border border-text-secondary/20 bg-background overflow-hidden hover:border-text-primary/40 transition-colors ${it.img ? "cursor-zoom-in" : "cursor-default"}`}
+              onClick={() => it.img && tab !== "projects" && setZoom(it)}
+              className={`snap-start shrink-0 w-[300px] md:w-[360px] text-left rounded-2xl border border-text-secondary/20 bg-background overflow-hidden hover:border-text-primary/40 transition-colors ${it.img && tab !== "projects" ? "cursor-zoom-in" : "cursor-default"}`}
             >
-              <div className="relative aspect-1414/1000 bg-text-secondary/10">
+              <div className="relative aspect-1414/1000 bg-text-secondary/10" onContextMenu={(e) => e.preventDefault()}>
                 {it.img ? (
-                  <Image src={it.img} alt={it.title} fill sizes="360px" className="object-cover" />
+                  <Image src={it.img} alt={it.title} fill sizes="360px" draggable={false} className="object-cover pointer-events-none" />
                 ) : (
                   <div className="absolute inset-0 grid place-items-center p-6 text-center text-xl font-black text-text-primary">{it.title}</div>
                 )}
@@ -155,17 +155,7 @@ export default function Archive() {
       </div>
 
       <AnimatePresence>
-        {zoom && zoom.img && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-100 bg-black/80 flex items-center justify-center p-4 cursor-zoom-out"
-            onClick={() => setZoom(null)}
-          >
-            <Image src={zoom.img} alt={zoom.title} width={1400} height={990} className="w-auto h-auto max-h-[85vh] max-w-full rounded-xl" />
-          </motion.div>
-        )}
+        {zoom && zoom.img && <CertLightbox images={zoom.imgs ?? [zoom.img]} title={zoom.title} onClose={() => setZoom(null)} />}
       </AnimatePresence>
     </section>
   )
