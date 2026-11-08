@@ -13,11 +13,11 @@ interface ExperienceItem {
 }
 
 const experiences: ExperienceItem[] = [
-  { id: 1, company: "15th English Parade", role: "Staff Operation", date: "Apr 2025 - May 2025", description: "Mengurus operasional dan logistik lomba bahasa Inggris tingkat nasional, berkoordinasi dengan divisi lain agar acara berjalan sesuai jadwal.", skills: ["Operations", "Logistics", "Coordination"] },
+  { id: 1, company: "15th English Parade", role: "Staff Operation", date: "Apr 2025 - May 2025", description: "Staf Divisi Operations di 15th English Parade, lomba bahasa Inggris tingkat nasional. Bertugas mengatur dan menyiapkan setting Zoom agar sesi online acara berjalan lancar.", skills: ["Zoom", "Operations", "Event Support"] },
   { id: 2, company: "Lingkarpreneur", role: "Staff Creative", date: "Committee", description: "Menangani kebutuhan kreatif dan konten untuk kegiatan kewirausahaan.", skills: ["Creative", "Content"] },
   { id: 3, company: "Rakamin", role: "Intern", date: "Internship", description: "Mengerjakan program magang berbasis studi kasus dengan data bisnis nyata.", skills: ["Data", "Case Study"] },
   { id: 4, company: "Digital Skola", role: "Data Entry Bootcamp", date: "Bootcamp", description: "Berlatih alur data entry dan pengolahan data yang cepat dan akurat.", skills: ["Data Entry", "Excel"] },
-  { id: 5, company: "RevoU", role: "Data Analyst Course", date: "Course", description: "Mempelajari dasar analisis data untuk mendukung keputusan bisnis.", skills: ["Data Analysis", "Business"] },
+  { id: 5, company: "RevoU", role: "Data Analyst Course", date: "Ongoing", description: "Mempelajari dasar analisis data untuk mendukung keputusan bisnis.", skills: ["Data Analysis", "Business"] },
 ]
 
 export default function Experience() {

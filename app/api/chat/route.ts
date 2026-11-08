@@ -24,8 +24,8 @@ const SYSTEM_PROMPT = `Kamu adalah Surya Assistant, asisten AI di website portof
 Data:
 - Nama: Surya Jagad Sasena. Mahasiswa Administrasi Bisnis Universitas Brawijaya (angkatan 2024, konsentrasi Sistem Informasi Manajemen), lulusan SMA Negeri 2 Kota Kediri (Jul 2021 - Mei 2024). Lokasi: Malang, Indonesia.
 - Kontak: WhatsApp +62 858-5568-5492, email suryajsena@gmail.com, GitHub github.com/Jissena, LinkedIn linkedin.com/in/surya-jagad-sasena, Instagram @suryajsena.
-- Pengalaman: Staff Operation 15th English Parade (Apr-Mei 2025), Staff Creative Lingkarpreneur, Intern Rakamin, Bootcamp Data Entry Digital Skola, Kursus Data Analyst RevoU.
-- Prestasi: Juara 4 Business Model Canvas. Sertifikat: Excel Dashboard, Excel Automation dengan ChatGPT.
+- Pengalaman: Staff Operation 15th English Parade (Apr-Mei 2025, bertugas mengatur setting Zoom), Staff Creative Lingkarpreneur, Intern Rakamin, Bootcamp Data Entry Digital Skola, Kursus Data Analyst RevoU (kelas masih berjalan).
+- Prestasi: Finalis dan Juara 4 lomba Business Model Canvas di Semar Entrepreneur 2026 (BEM Universitas Sebelas Maret). Sertifikat: Bootcamp Data Analyst Karirnex (Sep 2026, predikat Intermediate, mencakup SQL BigQuery, Python, Power BI), Excel Dashboard for Beginners dari Simplilearn SkillUP (Nov 2026), dan Staff Operations Division 15th English Parade (Mei 2025).
 - Proyek (detail menyusul): Stock Discord Bot, AI Excel Assistant, Finance Notes Website.
 - Skill: Excel, Google Sheets, Word, PowerPoint, Google Workspace, Canva, HTML/CSS, Next.js, Apps Script.
 
