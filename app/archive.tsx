@@ -16,7 +16,6 @@ const data: Record<Key, Item[]> = {
   certificates: [
     { title: "Bootcamp Data Analyst", sub: "Karirnex by PT Ebiz Karisma Internasional, Intermediate", date: "2, 4, 7 & 9 Sep 2026", img: "/images/certs/karirnex.jpg" },
     { title: "Excel Dashboard for Beginners", sub: "Simplilearn SkillUP", date: "6 Nov 2026", img: "/images/certs/excel-dashboard.jpg" },
-    { title: "Staff of Operations Division", sub: "15th English Parade, AEC FIA Universitas Brawijaya", date: "25 May 2025", img: "/images/certs/english-parade.jpg" },
     { title: "Data Analyst Course", sub: "RevoU", date: "Ongoing" },
   ],
   awards: [{ title: "Finalist, Semar Entrepreneur 2026", sub: "Business Model Canvas Competition, BEM Universitas Sebelas Maret, 4th Place", date: "2026", img: "/images/certs/semar-finalis.jpg" }],

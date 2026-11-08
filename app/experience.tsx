@@ -1,5 +1,6 @@
 "use client"
 import { useRef } from "react"
+import Image from "next/image"
 import { motion, useScroll, useSpring } from "framer-motion"
 import FadeDown from "@/components/animations/FadeDown"
 
@@ -8,16 +9,23 @@ interface ExperienceItem {
   company: string
   role: string
   date: string
-  description: string
+  description: string | string[]
   skills: string[]
+  certificate?: string
 }
 
 const experiences: ExperienceItem[] = [
-  { id: 1, company: "15th English Parade", role: "Staff Operation", date: "Apr 2025 - May 2025", description: "Staf Divisi Operations di 15th English Parade, lomba bahasa Inggris tingkat nasional. Bertugas mengatur dan menyiapkan setting Zoom agar sesi online acara berjalan lancar.", skills: ["Zoom", "Operations", "Event Support"] },
-  { id: 2, company: "Lingkarpreneur", role: "Staff Creative", date: "Committee", description: "Menangani kebutuhan kreatif dan konten untuk kegiatan kewirausahaan.", skills: ["Creative", "Content"] },
-  { id: 3, company: "Rakamin", role: "Intern", date: "Internship", description: "Mengerjakan program magang berbasis studi kasus dengan data bisnis nyata.", skills: ["Data", "Case Study"] },
-  { id: 4, company: "Digital Skola", role: "Data Entry Bootcamp", date: "Bootcamp", description: "Berlatih alur data entry dan pengolahan data yang cepat dan akurat.", skills: ["Data Entry", "Excel"] },
-  { id: 5, company: "RevoU", role: "Data Analyst Course", date: "Ongoing", description: "Mempelajari dasar analisis data untuk mendukung keputusan bisnis.", skills: ["Data Analysis", "Business"] },
+  { id: 1, company: "15th English Parade", role: "Staff Operation", date: "Apr 2025 - May 2025", description: [
+      "Supported the execution of a national-level English competition.",
+      "Managed the operational and logistical needs of the event.",
+      "Served as the Zoom administrator, setting up and managing the Zoom sessions so the online program ran smoothly.",
+      "Coordinated with cross-division committees throughout preparation and execution.",
+      "Ensured the event ran smoothly according to the rundown and schedule.",
+    ], skills: ["Zoom", "Operations", "Event Support"], certificate: "/images/certs/english-parade.jpg" },
+  { id: 2, company: "Lingkarpreneur", role: "Staff Creative", date: "Committee", description: "Handled creative and content needs for entrepreneurship activities.", skills: ["Creative", "Content"] },
+  { id: 3, company: "Rakamin", role: "Intern", date: "Internship", description: "Worked through a hands-on, case-based internship program using real business data.", skills: ["Data", "Case Study"] },
+  { id: 4, company: "Digital Skola", role: "Data Entry Bootcamp", date: "Bootcamp", description: "Practiced fast, accurate data entry and data handling workflows.", skills: ["Data Entry", "Excel"] },
+  { id: 5, company: "RevoU", role: "Data Analyst Course", date: "Ongoing", description: "Currently learning the fundamentals of analyzing data to support business decisions.", skills: ["Data Analysis", "Business"] },
 ]
 
 export default function Experience() {
@@ -60,7 +68,15 @@ export default function Experience() {
                 <h4 className="text-2xl font-bold text-text-primary tracking-tight mb-1 group-hover/item:text-text-primary transition-colors">{exp.role}</h4>
                 <h5 className="text-sm font-bold text-text-secondary tracking-wide uppercase mb-6">{exp.company}</h5>
 
-                <p className="text-base text-text-secondary font-medium leading-relaxed mb-6">{exp.description}</p>
+                {Array.isArray(exp.description) ? (
+                  <ul className="list-disc pl-5 space-y-2 text-base text-text-secondary font-medium leading-relaxed mb-6 marker:text-text-secondary/60">
+                    {exp.description.map((d, i) => (
+                      <li key={i}>{d}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-base text-text-secondary font-medium leading-relaxed mb-6">{exp.description}</p>
+                )}
 
                 <div className="flex flex-wrap gap-2">
                   {exp.skills.map((skill, i) => (
@@ -69,6 +85,13 @@ export default function Experience() {
                     </span>
                   ))}
                 </div>
+
+                {exp.certificate && (
+                  <a href={exp.certificate} target="_blank" rel="noopener noreferrer" className="mt-8 block w-full max-w-sm group/cert">
+                    <p className="text-xs font-bold tracking-widest text-text-secondary uppercase mb-3">Certificate</p>
+                    <Image src={exp.certificate} alt={`Certificate, ${exp.company}`} width={1200} height={848} className="w-full h-auto rounded-xl border border-text-secondary/20 group-hover/cert:border-text-primary/40 transition-colors" />
+                  </a>
+                )}
               </div>
             </motion.div>
           )
