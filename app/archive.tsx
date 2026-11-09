@@ -32,8 +32,8 @@ function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
     <div
       className="relative w-full max-w-[280px] aspect-4/3 mx-auto cursor-pointer select-none"
       onContextMenu={(e) => e.preventDefault()}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
+      onPointerLeave={() => setHover(false)}
       onClick={() => setMenu((m) => !m)}
       onDoubleClick={() => {
         setMenu(false)
@@ -56,7 +56,7 @@ function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
           )}
         </motion.div>
       ))}
-      <div className="absolute inset-x-0 bottom-0 top-14 rounded-2xl backdrop-blur-md bg-background/70 border border-text-secondary/25 p-5 flex items-end justify-between">
+      <div className="absolute inset-x-0 bottom-0 top-14 rounded-2xl md:backdrop-blur-md bg-background/80 md:bg-background/70 border border-text-secondary/25 p-5 flex items-end justify-between">
         <div>
           <p className="text-3xl font-black text-text-primary leading-none">{items.length}</p>
           <p className="text-sm font-bold text-text-secondary mt-1">{labels[k]}</p>
@@ -69,7 +69,7 @@ function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="absolute right-4 bottom-4 z-20 rounded-xl bg-background border border-text-secondary/20 shadow-xl p-1 text-sm font-semibold"
+            className="absolute right-4 bottom-4 z-20 rounded-xl bg-background border border-text-secondary/20 shadow-xl p-1 text-sm font-semibold [@media(hover:none)]:hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <button className="block w-full text-left px-3 py-2 rounded-lg text-text-secondary hover:bg-text-secondary/10" onClick={() => setMenu(false)}>

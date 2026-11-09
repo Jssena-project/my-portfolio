@@ -13,7 +13,7 @@ export default function PageLoader() {
     const timer = setTimeout(() => {
       setIsLoading(false)
       document.body.style.overflow = "unset"
-    }, 2000) // Adjust the loading time as necessary (2 seconds for demo)
+    }, 1200) // Adjust the loading time as necessary (2 seconds for demo)
 
     return () => {
       clearTimeout(timer)
@@ -27,12 +27,12 @@ export default function PageLoader() {
         <motion.div
           key="loader"
           initial={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -100, filter: "blur(20px)" }}
+          exit={{ opacity: 0, y: -100 }}
           transition={{ duration: 0.8, ease: "easeInOut" }}
           className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center overflow-hidden"
         >
           {/* Aesthetic Background Elements */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-text-primary/10 rounded-full blur-[100px]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-text-primary/10 rounded-full blur-[100px] hidden md:block" />
 
           {/* Staggered Text Animation */}
           <div className="relative overflow-hidden h-16 flex items-center justify-center">

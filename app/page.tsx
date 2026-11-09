@@ -2,11 +2,13 @@ import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import Hero from "./hero"
 import About from "./about"
-import Experience from "./experience"
-import Archive from "./archive"
-import TechStack from "./tech-stack"
-import Project from "./project"
-import Contact from "./contact"
+import dynamic from "next/dynamic"
+
+const Experience = dynamic(() => import("./experience"))
+const Archive = dynamic(() => import("./archive"))
+const TechStack = dynamic(() => import("./tech-stack"))
+const Project = dynamic(() => import("./project"))
+const Contact = dynamic(() => import("./contact"))
 
 export default function Home() {
   return (
@@ -17,9 +19,9 @@ export default function Home() {
       <Hero />
       <About />
       <Experience />
-      <TechStack />
       <Project />
       <Archive />
+      <TechStack />
       <Contact />
       <Footer />
     </>

@@ -2,8 +2,9 @@
 import { useState, useEffect, useCallback, useRef } from "react"
 import AlertMessage from "@/components/Alert"
 import FadeDown from "@/components/animations/FadeDown"
-import ReactMarkdown from "react-markdown"
-import remarkGfm from "remark-gfm"
+import dynamic from "next/dynamic"
+
+const ReactMarkdown = dynamic(() => import("@/components/ReactMarkdownGfm"), { ssr: false })
 
 type AlertType = "success" | "error" | "info" | "warning"
 
@@ -207,7 +208,7 @@ export default function Contact() {
             {/* Social Links Cards */}
             <div className="grid grid-cols-3 sm:flex sm:flex-col gap-4">
               {/* GitHub */}
-              <a href="https://github.com/Jissena" target="_blank" rel="noopener noreferrer" className="group bg-background border border-text-secondary/20 rounded-2xl p-4 sm:p-6 flex items-center justify-center sm:justify-between hover:border-text-primary hover:bg-text-secondary/5 transition-all duration-300 shadow-sm hover:shadow-md aspect-square sm:aspect-auto">
+              <a href="https://github.com/Jssena-project" target="_blank" rel="noopener noreferrer" className="group bg-background border border-text-secondary/20 rounded-2xl p-4 sm:p-6 flex items-center justify-center sm:justify-between hover:border-text-primary hover:bg-text-secondary/5 transition-all duration-300 shadow-sm hover:shadow-md aspect-square sm:aspect-auto">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-text-secondary/10 flex items-center justify-center text-text-primary group-hover:text-text-primary group-hover:scale-110 transition-all duration-300">
                     <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
@@ -216,7 +217,7 @@ export default function Contact() {
                   </div>
                   <div className="hidden sm:block">
                     <h4 className="text-lg font-bold text-text-primary">GitHub</h4>
-                    <p className="text-sm font-medium text-text-secondary">Jissena</p>
+                    <p className="text-sm font-medium text-text-secondary">Jssena-project</p>
                   </div>
                 </div>
                 <svg className="hidden sm:block w-5 h-5 text-text-secondary group-hover:text-text-primary group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
@@ -306,7 +307,7 @@ export default function Contact() {
       {/* Chatbot Modal Overlay */}
       <div className={`fixed inset-0 z-50 flex items-center justify-center p-0 transition-all duration-500 ${isOpenChat ? "opacity-100 visible" : "opacity-0 invisible"}`}>
         {/* Backdrop */}
-        <div className={`absolute inset-0 bg-background/90 backdrop-blur-xl transition-opacity duration-500 ${isOpenChat ? "opacity-100" : "opacity-0"}`} onClick={() => setIsOpenChat(false)}></div>
+        <div className={`absolute inset-0 bg-background/95 md:bg-background/90 md:backdrop-blur-xl transition-opacity duration-500 ${isOpenChat ? "opacity-100" : "opacity-0"}`} onClick={() => setIsOpenChat(false)}></div>
 
         {/* Modal content */}
         <div className={`bg-background w-full h-[100dvh] shadow-2xl z-10 flex flex-col transition-all duration-500 transform ${isOpenChat ? "translate-y-0 scale-100 opacity-100" : "translate-y-12 scale-95 opacity-0"}`}>
@@ -350,7 +351,6 @@ export default function Contact() {
                   ) : (
                     <div className="text-sm font-medium leading-relaxed prose prose-sm max-w-none prose-p:my-1 prose-headings:mb-2 prose-headings:mt-3 prose-a:text-text-primary prose-code:bg-text-secondary/10 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-code:text-xs overflow-hidden">
                       <ReactMarkdown 
-                        remarkPlugins={[remarkGfm]}
                         components={{
                           p: ({node, ...props}) => <p className="mb-2 last:mb-0" {...props} />,
                           strong: ({node, ...props}) => <strong className="font-bold text-text-primary" {...props} />,

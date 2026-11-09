@@ -57,7 +57,7 @@ export default function Header() {
       setActiveSection(current)
     }
 
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
@@ -69,7 +69,7 @@ export default function Header() {
     <div className="fixed top-4 md:top-6 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none w-full">
       <div className="w-full max-w-5xl pointer-events-auto">
         <FadeDown>
-          <div className="relative flex items-center justify-between py-3 md:py-4 px-6 md:px-8 bg-background/80 backdrop-blur-md border border-text-secondary/20 rounded-full shadow-lg transition-colors duration-300">
+          <div className="relative flex items-center justify-between py-3 md:py-4 px-6 md:px-8 bg-background/95 md:bg-background/80 md:backdrop-blur-md border border-text-secondary/20 rounded-full shadow-lg transition-colors duration-300">
             <div className="flex flex-row items-center">
               {/* Typographic Logo */}
               <span className="text-xl md:text-2xl font-black text-text-primary tracking-tighter">PORTFOLIO.</span>
@@ -117,7 +117,7 @@ export default function Header() {
 
             <div className={`${isOpen ? "scale-100 opacity-100" : "scale-0 opacity-0"} md:hidden transform absolute top-16 right-4 z-50 origin-top-right transition-all duration-300 ease-in-out`}>
               {/* Mobile Menu Placeholder */}
-              <div className="flex flex-col gap-6 bg-background/95 backdrop-blur-md border border-text-secondary/10 p-6 rounded-2xl shadow-xl w-48">
+              <div className="flex flex-col gap-6 bg-background/95 md:backdrop-blur-md border border-text-secondary/10 p-6 rounded-2xl shadow-xl w-48">
                 {shortCut.map((item, index) => (
                   <button 
                     onClick={() => { handleScroll(item.link); setIsOpen(false); }} 

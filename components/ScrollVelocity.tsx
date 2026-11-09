@@ -1,5 +1,5 @@
 "use client"
-import React, { useRef, useLayoutEffect, useState } from "react"
+import React, { useRef, useLayoutEffect, useEffect, useState } from "react"
 import { motion, useScroll, useSpring, useTransform, useMotionValue, useVelocity, useAnimationFrame } from "motion/react"
 
 interface VelocityMapping {
@@ -81,7 +81,17 @@ export const ScrollVelocity: React.FC<ScrollVelocityProps> = ({ scrollContainerR
     })
 
     const directionFactor = useRef<number>(1)
+    const wrapRef = useRef<HTMLDivElement>(null)
+    const visible = useRef(true)
+    useEffect(() => {
+      const el = wrapRef.current
+      if (!el || typeof IntersectionObserver === "undefined") return
+      const io = new IntersectionObserver(([entry]) => { visible.current = entry.isIntersecting })
+      io.observe(el)
+      return () => io.disconnect()
+    }, [])
     useAnimationFrame((t, delta) => {
+      if (!visible.current) return
       let moveBy = directionFactor.current * baseVelocity * (delta / 1000)
 
       if (velocityFactor.get() < 0) {
@@ -104,7 +114,7 @@ export const ScrollVelocity: React.FC<ScrollVelocityProps> = ({ scrollContainerR
     }
 
     return (
-      <div className={`${parallaxClassName} relative overflow-hidden`} style={parallaxStyle}>
+      <div ref={wrapRef} className={`${parallaxClassName} relative overflow-hidden`} style={parallaxStyle}>
         <motion.div className={`${scrollerClassName} flex whitespace-nowrap text-center font-sans text-4xl font-bold tracking-[-0.02em] drop-shadow md:text-[5rem] md:leading-20`} style={{ x, ...scrollerStyle }}>
           {spans}
         </motion.div>

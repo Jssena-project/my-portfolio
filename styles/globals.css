@@ -75,8 +75,14 @@ body {
   50% { transform: translateY(-4px); }
 }
 
-.floating {
-  animation: float 4s ease-in-out infinite;
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .floating {
+    animation: float 4s ease-in-out infinite;
+  }
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* 💡 Efek Neon Glow - Removed for typography theme, replaced with a very subtle soft shadow */
