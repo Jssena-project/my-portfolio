@@ -53,9 +53,9 @@ export default function Header() {
     }
     const update = () => {
       ticking = false
-      let current: string | null = ""
+      let current = ""
       for (const m of metrics) {
-        if (window.scrollY >= m.top - m.height / 3) current = m.id
+        if (window.scrollY >= m.top - m.height / 3) current = m.id ?? ""
       }
       setActiveSection(current)
     }
