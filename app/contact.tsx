@@ -180,9 +180,9 @@ export default function Contact() {
   }, [])
 
   return (
-    <section id="contacts" className="w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default bg-background relative overflow-hidden border-t border-text-secondary/10">
+    <section id="contacts" className="w-full max-w-7xl mx-auto py-16 md:py-32 cursor-default bg-background relative overflow-hidden border-t border-text-secondary/10">
       <FadeDown>
-        <div className="max-w-7xl mx-auto px-6 md:px-12 mb-16 md:mb-24 w-full text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 mb-10 md:mb-24 w-full text-left">
           <h2 className="text-sm font-bold tracking-[0.2em] text-text-secondary uppercase mb-4">Get In Touch</h2>
           <h3 className="text-4xl md:text-5xl lg:text-6xl font-black text-text-primary tracking-tighter">Contact Me</h3>
         </div>
@@ -312,12 +312,12 @@ export default function Contact() {
       </div>
 
       {/* Chatbot Modal Overlay */}
-      <div className={`fixed inset-0 z-50 flex items-center justify-center p-0 transition-all duration-500 ${isOpenChat ? "opacity-100 visible" : "opacity-0 invisible"}`}>
+      <div className={`fixed inset-0 z-50 flex items-end justify-end md:items-center md:justify-center p-3 md:p-0 transition-all duration-500 ${isOpenChat ? "opacity-100 visible" : "opacity-0 invisible"}`}>
         {/* Backdrop */}
-        <div className={`absolute inset-0 bg-background/95 md:bg-background/90 md:backdrop-blur-xl transition-opacity duration-500 ${isOpenChat ? "opacity-100" : "opacity-0"}`} onClick={() => setIsOpenChat(false)}></div>
+        <div className={`absolute inset-0 bg-background/60 md:bg-background/90 md:backdrop-blur-xl transition-opacity duration-500 ${isOpenChat ? "opacity-100" : "opacity-0"}`} onClick={() => setIsOpenChat(false)}></div>
 
         {/* Modal content */}
-        <div className={`bg-background w-full h-[100dvh] shadow-2xl z-10 flex flex-col transition-all duration-500 transform ${isOpenChat ? "translate-y-0 scale-100 opacity-100" : "translate-y-12 scale-95 opacity-0"}`}>
+        <div className={`bg-background w-full max-w-[360px] md:max-w-none h-[72dvh] max-h-[540px] md:max-h-none md:h-[100dvh] rounded-2xl md:rounded-none border border-text-secondary/20 md:border-0 overflow-hidden shadow-2xl z-10 flex flex-col transition-all duration-500 transform ${isOpenChat ? "translate-y-0 scale-100 opacity-100" : "translate-y-12 scale-95 opacity-0"}`}>
           {/* Header */}
           <div className="flex justify-between items-center p-4 md:p-6 border-b border-text-secondary/10 bg-background relative z-20">
             <div className="flex items-center gap-3">
@@ -416,20 +416,20 @@ export default function Contact() {
           </div>
 
           {/* Chat Input */}
-          <div className="p-4 border-t border-text-secondary/10 bg-background flex justify-center">
+          <div className="p-3 md:p-4 border-t border-text-secondary/10 bg-background flex justify-center">
             <form onSubmit={handleSendChat} className="flex gap-2 w-full max-w-4xl">
               <input 
                 type="text" 
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
                 placeholder="Tanya apa saja..." 
-                className="flex-1 bg-thirdary/30 border border-text-secondary/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-text-primary text-text-primary font-medium transition-colors"
+                className="flex-1 min-w-0 bg-thirdary/30 border border-text-secondary/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-text-primary text-text-primary font-medium transition-colors"
                 disabled={isChatLoading}
               />
               <button 
                 type="submit" 
                 disabled={!chatInput.trim() || isChatLoading}
-                className="bg-text-primary text-background p-3 rounded-xl hover:-translate-y-0.5 transition-transform disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                className="shrink-0 bg-text-primary text-background p-3 rounded-xl hover:-translate-y-0.5 transition-transform disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>

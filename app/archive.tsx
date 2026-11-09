@@ -1,5 +1,5 @@
 "use client"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence } from "motion/react"
 import FadeDown from "@/components/animations/FadeDown"
@@ -40,13 +40,13 @@ function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
         onExplore(k)
       }}
     >
-      <div className="absolute left-0 top-0 h-10 w-2/5 rounded-t-2xl bg-text-secondary/10 border border-b-0 border-text-secondary/20" />
-      <div className="absolute inset-x-0 bottom-0 top-6 rounded-2xl rounded-tl-none bg-text-secondary/10 border border-text-secondary/20" />
+      <div className="absolute left-0 top-0 h-4 md:h-10 w-2/5 rounded-t-lg md:rounded-t-2xl bg-text-secondary/10 border border-b-0 border-text-secondary/20" />
+      <div className="absolute inset-x-0 bottom-0 top-3 md:top-6 rounded-lg md:rounded-2xl rounded-tl-none bg-text-secondary/10 border border-text-secondary/20" />
       {items.slice(0, 3).map((it, i) => (
         <motion.div
           key={it.title}
-          className="absolute left-[10%] right-[10%] top-8 bottom-10 rounded-lg overflow-hidden border border-text-secondary/20 bg-background shadow-lg"
-          animate={{ y: open ? -48 - i * 8 : 0, rotate: open ? (i - 1) * 7 : 0, scale: open ? 1 : 0.96 }}
+          className="absolute left-[10%] right-[10%] top-4 md:top-8 bottom-5 md:bottom-10 rounded-md md:rounded-lg overflow-hidden border border-text-secondary/20 bg-background shadow-lg"
+          animate={{ y: open ? `${-34 - i * 6}%` : "0%", rotate: open ? (i - 1) * 7 : 0, scale: open ? 1 : 0.96 }}
           transition={{ type: "spring", stiffness: 200, damping: 20 }}
         >
           {it.img ? (
@@ -56,12 +56,12 @@ function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
           )}
         </motion.div>
       ))}
-      <div className="absolute inset-x-0 bottom-0 top-14 rounded-2xl md:backdrop-blur-md bg-background/80 md:bg-background/70 border border-text-secondary/25 p-5 flex items-end justify-between">
+      <div className="absolute inset-x-0 bottom-0 top-7 md:top-14 rounded-lg md:rounded-2xl md:backdrop-blur-md bg-background/80 md:bg-background/70 border border-text-secondary/25 p-2 md:p-5 flex items-end justify-between">
         <div>
-          <p className="text-3xl font-black text-text-primary leading-none">{items.length}</p>
-          <p className="text-sm font-bold text-text-secondary mt-1">{labels[k]}</p>
+          <p className="text-base md:text-3xl font-black text-text-primary leading-none">{items.length}</p>
+          <p className="text-[9px] md:text-sm font-bold text-text-secondary mt-0.5 md:mt-1">{labels[k]}</p>
         </div>
-        <span className="px-3 py-2 rounded-xl border border-text-secondary/20 text-text-secondary text-xs font-bold">•••</span>
+        <span className="hidden md:block px-3 py-2 rounded-xl border border-text-secondary/20 text-text-secondary text-xs font-bold">•••</span>
       </div>
       <AnimatePresence>
         {menu && (
@@ -94,6 +94,11 @@ function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
 export default function Archive() {
   const [tab, setTab] = useState<Key>("certificates")
   const [zoom, setZoom] = useState<Item | null>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+  const scrollList = (dir: number) => {
+    const el = listRef.current
+    if (el) el.scrollBy({ left: dir * Math.max(280, el.clientWidth * 0.8), behavior: "smooth" })
+  }
 
   const explore = (k: Key) => {
     setTab(k)
@@ -101,16 +106,16 @@ export default function Archive() {
   }
 
   return (
-    <section id="archive" className="w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default bg-background relative border-t border-text-secondary/10 overflow-hidden">
+    <section id="archive" className="w-full max-w-7xl mx-auto py-16 md:py-32 cursor-default bg-background relative border-t border-text-secondary/10 overflow-hidden">
       <FadeDown>
-        <div className="max-w-7xl mx-auto px-6 md:px-12 mb-16 w-full text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 mb-10 md:mb-16 w-full text-left">
           <h2 className="text-sm font-bold tracking-[0.2em] text-text-secondary uppercase mb-4">Archive</h2>
           <h3 className="text-4xl md:text-5xl lg:text-6xl font-black text-text-primary tracking-tighter">Certificates, Projects & Awards</h3>
           <p className="mt-4 text-text-secondary font-medium max-w-xl">Arahkan kursor ke folder untuk melihat isinya. Klik untuk membuka menu, atau klik dua kali untuk langsung melihat semuanya.</p>
         </div>
       </FadeDown>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 px-6 md:px-12 mb-20">
+      <div className="grid grid-cols-3 gap-3 sm:gap-12 px-4 md:px-12 mb-12 md:mb-20">
         {(["certificates", "projects", "awards"] as Key[]).map((k) => (
           <Folder key={k} k={k} onExplore={explore} />
         ))}
@@ -130,7 +135,13 @@ export default function Archive() {
           ))}
         </div>
         </div>
-        <div className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 w-fit max-w-full mx-auto">
+        <div className="relative w-fit max-w-full mx-auto">
+        {data[tab].length > 1 && (
+          <button type="button" aria-label="Previous" onClick={() => scrollList(-1)} className="absolute left-1 md:left-3 top-[34%] -translate-y-1/2 z-10 w-9 h-9 md:w-11 md:h-11 rounded-full bg-background/90 border border-text-secondary/30 text-text-primary grid place-items-center shadow-lg hover:bg-text-primary hover:text-background transition-colors">
+            <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+        )}
+        <div ref={listRef} className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 w-fit max-w-full mx-auto">
           {data[tab].map((it) => (
             <button
               key={it.title}
@@ -151,6 +162,12 @@ export default function Archive() {
               </div>
             </button>
           ))}
+        </div>
+        {data[tab].length > 1 && (
+          <button type="button" aria-label="Next" onClick={() => scrollList(1)} className="absolute right-1 md:right-3 top-[34%] -translate-y-1/2 z-10 w-9 h-9 md:w-11 md:h-11 rounded-full bg-background/90 border border-text-secondary/30 text-text-primary grid place-items-center shadow-lg hover:bg-text-primary hover:text-background transition-colors">
+            <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+        )}
         </div>
       </div>
 

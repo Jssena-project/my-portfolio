@@ -9,9 +9,9 @@ export default function About() {
 
   return (
     <>
-      <section id="about" className="w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default bg-background overflow-hidden border-t border-text-secondary/10">
+      <section id="about" className="w-full max-w-7xl mx-auto py-16 md:py-32 cursor-default bg-background overflow-hidden border-t border-text-secondary/10">
         <FadeDown>
-          <div className="max-w-7xl mx-auto px-6 md:px-12 mb-16 md:mb-24 w-full text-left">
+          <div className="max-w-7xl mx-auto px-6 md:px-12 mb-10 md:mb-24 w-full text-left">
             <h2 className="text-sm font-bold tracking-[0.2em] text-text-secondary uppercase mb-4">Discover</h2>
             <h3 className="text-4xl md:text-5xl lg:text-6xl font-black text-text-primary tracking-tighter">About Me</h3>
           </div>
@@ -60,39 +60,39 @@ export default function About() {
                 <h4 className="text-lg md:text-xl font-bold text-text-primary mb-8 border-b border-text-secondary/20 pb-4 border-l-4 border-l-text-primary pl-4">Personal Details</h4>
               </Fade>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-10">
+              <div className="grid grid-cols-2 gap-y-4 gap-x-3 md:gap-x-10 md:gap-y-6 max-w-sm mx-auto md:max-w-none md:mx-0">
                 <FadeLeft delay={0.1}>
                   <div className="flex flex-col p-2 -m-2 rounded-xl transition-colors duration-300 hover:bg-thirdary/40">
-                    <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">Name</span>
-                    <span className="text-base font-semibold text-text-primary">Surya Jagad Sasena</span>
+                    <span className="text-[10px] md:text-xs uppercase tracking-wider md:tracking-widest font-bold text-text-secondary mb-0.5 md:mb-1">Name</span>
+                    <span className="text-xs md:text-base font-semibold text-text-primary break-all md:break-normal">Surya Jagad Sasena</span>
                   </div>
                 </FadeLeft>
 
                 <FadeLeft delay={0.2}>
                   <div className="flex flex-col p-2 -m-2 rounded-xl transition-colors duration-300 hover:bg-thirdary/40">
-                    <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">Location</span>
-                    <span className="text-base font-semibold text-text-primary">Malang, Indonesia</span>
+                    <span className="text-[10px] md:text-xs uppercase tracking-wider md:tracking-widest font-bold text-text-secondary mb-0.5 md:mb-1">Location</span>
+                    <span className="text-xs md:text-base font-semibold text-text-primary break-all md:break-normal">Malang, Indonesia</span>
                   </div>
                 </FadeLeft>
 
                 <FadeLeft delay={0.3}>
                   <div className="flex flex-col p-2 -m-2 rounded-xl transition-colors duration-300 hover:bg-thirdary/40">
-                    <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">Phone</span>
-                    <span className="text-base font-semibold text-text-primary">+62 858-5568-5492</span>
+                    <span className="text-[10px] md:text-xs uppercase tracking-wider md:tracking-widest font-bold text-text-secondary mb-0.5 md:mb-1">Phone</span>
+                    <span className="text-xs md:text-base font-semibold text-text-primary break-all md:break-normal">+62 858-5568-5492</span>
                   </div>
                 </FadeLeft>
 
                 <FadeLeft delay={0.4}>
                   <div className="flex flex-col p-2 -m-2 rounded-xl transition-colors duration-300 hover:bg-thirdary/40">
-                    <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">Major</span>
-                    <span className="text-base font-semibold text-text-primary">Business Administration</span>
+                    <span className="text-[10px] md:text-xs uppercase tracking-wider md:tracking-widest font-bold text-text-secondary mb-0.5 md:mb-1">Major</span>
+                    <span className="text-xs md:text-base font-semibold text-text-primary break-all md:break-normal">Business Administration</span>
                   </div>
                 </FadeLeft>
 
                 <FadeLeft delay={0.5}>
                   <div className="flex flex-col p-2 -m-2 rounded-xl transition-colors duration-300 hover:bg-thirdary/40">
-                    <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">Email</span>
-                    <a href="mailto:suryajsena@gmail.com" className="text-base font-semibold text-text-primary hover:text-text-secondary transition-colors underline decoration-text-secondary/30 underline-offset-4">
+                    <span className="text-[10px] md:text-xs uppercase tracking-wider md:tracking-widest font-bold text-text-secondary mb-0.5 md:mb-1">Email</span>
+                    <a href="mailto:suryajsena@gmail.com" className="text-xs md:text-base font-semibold text-text-primary break-all md:break-normal hover:text-text-secondary transition-colors underline decoration-text-secondary/30 underline-offset-4">
                       suryajsena@gmail.com
                     </a>
                   </div>
@@ -100,8 +100,8 @@ export default function About() {
 
                 <FadeLeft delay={0.6}>
                   <div className="flex flex-col p-2 -m-2 rounded-xl transition-colors duration-300 hover:bg-thirdary/40">
-                    <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">Education</span>
-                    <span className="text-base font-semibold text-text-primary">Universitas Brawijaya</span>
+                    <span className="text-[10px] md:text-xs uppercase tracking-wider md:tracking-widest font-bold text-text-secondary mb-0.5 md:mb-1">Education</span>
+                    <span className="text-xs md:text-base font-semibold text-text-primary break-all md:break-normal">Universitas Brawijaya</span>
                   </div>
                 </FadeLeft>
               </div>
