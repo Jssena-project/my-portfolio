@@ -22,7 +22,7 @@ export default function Hero() {
 
   return (
     <>
-      <section id="home" className="w-full max-w-7xl mx-auto cursor-default grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center px-6 md:px-12 py-16 md:py-32 overflow-hidden">
+      <section id="home" className="w-full max-w-7xl mx-auto cursor-default grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center px-6 md:px-12 pt-32 pb-16 md:py-32 overflow-hidden">
         <FadeLeft>
           <div className="flex flex-col gap-2">
             <div>
@@ -70,22 +70,22 @@ export default function Hero() {
         </FadeLeft>
 
         <FadeRight>
-          <div className="flex flex-row md:flex-col items-center justify-center gap-3 md:gap-0 relative mt-8 md:mt-0">
+          <div className="flex flex-col items-center justify-center relative mt-8 md:mt-0">
             {/* Subtle aesthetic backdrop instead of neon glow */}
             <div className="absolute inset-0 hidden md:block bg-linear-to-tr from-thirdary to-background rounded-full scale-110 opacity-50 blur-2xl"></div>
 
-            <div className="relative z-10 shrink-0 p-1 md:p-2 bg-background border border-text-secondary/10 rounded-full shadow-2xl group">
-              <div onClick={() => setGray((g) => !g)} className="relative rounded-full overflow-hidden floating cursor-pointer select-none [-webkit-tap-highlight-color:transparent]">
-                <Image src="/images/hero.jpg" alt="Surya Jagad Sasena" width={1200} height={1200} quality={85} sizes="(max-width: 768px) 140px, 400px" draggable={false} className={`rounded-full object-cover object-top aspect-square w-[140px] h-[140px] md:w-[400px] md:h-[400px] ${gray ? "grayscale" : "group-hover:grayscale"} transition-[filter] duration-700 select-none [-webkit-touch-callout:none]`} priority />
+            <div className="relative z-10 p-1.5 md:p-2 bg-background border border-text-secondary/10 rounded-full shadow-2xl group">
+              <div onClick={() => { if (window.matchMedia("(hover: none)").matches) setGray((g) => !g) }} className="relative rounded-full overflow-hidden floating cursor-pointer select-none [-webkit-tap-highlight-color:transparent]">
+                <Image src="/images/hero.jpg" alt="Surya Jagad Sasena" width={1200} height={1200} quality={85} sizes="(max-width: 768px) 280px, 400px" draggable={false} className={`rounded-full object-cover object-top aspect-square w-[280px] h-[280px] md:w-[400px] md:h-[400px] ${gray ? "grayscale" : "group-hover:grayscale"} transition-[filter] duration-700 select-none [-webkit-touch-callout:none]`} priority />
               </div>
             </div>
 
             {/* Quick Stats redesigned as floating minimal badges */}
-            <div className="relative md:absolute md:-bottom-12 md:-left-12 z-20 flex flex-col gap-2 md:gap-3 flex-1 min-w-0 md:flex-none md:w-auto">
+            <div className="absolute bottom-1 left-0 md:-bottom-12 md:-left-12 z-20 flex flex-col gap-1 md:gap-3">
               {quickStatsList.map((stat, index) => (
-                <div className={`floating flex items-center gap-2 md:gap-3 bg-background md:bg-background/90 md:backdrop-blur-md border border-text-secondary/10 p-2 md:p-3 md:pr-5 rounded-xl md:rounded-2xl shadow-xl hover:-translate-y-1 transition-transform duration-300 animate-in fade-in slide-in-from-bottom-5`} style={{ animationDelay: `${index * 150}ms` }} key={index}>
-                  <div className="bg-text-primary text-background p-1.5 md:p-2 rounded-lg md:rounded-xl shrink-0">{stat.icon}</div>
-                  <span className="text-[10px] leading-tight md:text-sm md:leading-normal font-semibold text-text-primary md:whitespace-nowrap">{stat.message}</span>
+                <div className={`floating flex items-center gap-2 md:gap-3 bg-background md:bg-background/90 md:backdrop-blur-md border border-text-secondary/10 p-1.5 md:p-3 md:pr-5 rounded-lg md:rounded-2xl shadow-xl hover:-translate-y-1 transition-transform duration-300 animate-in fade-in slide-in-from-bottom-5`} style={{ animationDelay: `${index * 150}ms` }} key={index}>
+                  <div className="bg-text-primary text-background p-1 md:p-2 rounded-md md:rounded-xl shrink-0">{stat.icon}</div>
+                  <span className="text-[10px] leading-tight md:text-sm md:leading-normal font-semibold text-text-primary whitespace-nowrap">{stat.message}</span>
                 </div>
               ))}
             </div>
@@ -127,7 +127,7 @@ const quickStatsList = [
   {
     message: "Data Entry & Analysis",
     icon: (
-      <svg className="w-4 md:w-6 text-text-background" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+      <svg className="w-3.5 md:w-6 text-text-background" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
         <path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" />
       </svg>
     ),
@@ -135,7 +135,7 @@ const quickStatsList = [
   {
     message: "Excel, SQL & Power BI",
     icon: (
-      <svg className="w-4 md:w-6 text-text-background" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+      <svg className="w-3.5 md:w-6 text-text-background" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
         <ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" />
       </svg>
     ),
@@ -143,7 +143,7 @@ const quickStatsList = [
   {
     message: "Event Operations",
     icon: (
-      <svg className="w-4 md:w-6 text-text-background" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+      <svg className="w-3.5 md:w-6 text-text-background" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
         <path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="m9 16 2 2 4-4" />
       </svg>
     ),

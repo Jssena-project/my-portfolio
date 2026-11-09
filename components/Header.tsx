@@ -23,9 +23,8 @@ export default function Header() {
     setMounted(true)
 
     const savedTheme = typeof window !== "undefined" ? localStorage.getItem("theme") : null
-    const prefersDark = typeof window !== "undefined" ? window.matchMedia("(prefers-color-scheme: dark)").matches : false
 
-    const shouldBeDark = savedTheme === "dark" || (!savedTheme && prefersDark)
+    const shouldBeDark = savedTheme ? savedTheme === "dark" : true
     setIsDark(shouldBeDark)
 
     if (typeof window !== "undefined") {

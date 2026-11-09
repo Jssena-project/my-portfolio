@@ -1,7 +1,7 @@
 "use client"
 import { useRef, useState } from "react"
 import Image from "next/image"
-import { motion, AnimatePresence } from "motion/react"
+import { AnimatePresence } from "motion/react"
 import FadeDown from "@/components/animations/FadeDown"
 import CertLightbox from "@/components/CertLightbox"
 
@@ -25,68 +25,45 @@ const labels: Record<Key, string> = { projects: "Projects", certificates: "Certi
 
 function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
   const items = data[k]
-  const [hover, setHover] = useState(false)
-  const [menu, setMenu] = useState(false)
-  const open = hover || menu
+  const [open, setOpen] = useState(false)
   return (
     <div
-      className="relative w-full max-w-[280px] aspect-4/3 mx-auto cursor-pointer select-none"
+      className="relative w-full max-w-[280px] aspect-4/3 mx-auto cursor-pointer select-none [--lift:80%] md:[--lift:40%]"
+      onClick={() => setOpen((o) => !o)}
       onContextMenu={(e) => e.preventDefault()}
-      onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
-      onPointerLeave={() => setHover(false)}
-      onClick={() => setMenu((m) => !m)}
-      onDoubleClick={() => {
-        setMenu(false)
-        onExplore(k)
-      }}
     >
       <div className="absolute left-0 top-0 h-4 md:h-10 w-2/5 rounded-t-lg md:rounded-t-2xl bg-text-secondary/10 border border-b-0 border-text-secondary/20" />
       <div className="absolute inset-x-0 bottom-0 top-3 md:top-6 rounded-lg md:rounded-2xl rounded-tl-none bg-text-secondary/10 border border-text-secondary/20" />
       {items.slice(0, 3).map((it, i) => (
-        <motion.div
+        <div
           key={it.title}
-          className="absolute left-[10%] right-[10%] top-4 md:top-8 bottom-5 md:bottom-10 rounded-md md:rounded-lg overflow-hidden border border-text-secondary/20 bg-background shadow-lg"
-          animate={{ y: open ? `${-34 - i * 6}%` : "0%", rotate: open ? (i - 1) * 7 : 0, scale: open ? 1 : 0.96 }}
-          transition={{ type: "spring", stiffness: 200, damping: 20 }}
+          className="absolute left-[10%] right-[10%] top-4 md:top-8 bottom-5 md:bottom-10 rounded-md md:rounded-lg overflow-hidden border border-text-secondary/20 bg-background md:shadow-lg transition-transform duration-300 ease-out will-change-transform"
+          style={{ transform: open ? `translateY(calc(var(--lift) * -${(1 + i * 0.15).toFixed(2)})) rotate(${(i - 1) * 7}deg)` : "translateY(0%) rotate(0deg) scale(0.96)" }}
         >
           {it.img ? (
-            <Image src={it.img} alt={it.title} fill sizes="280px" draggable={false} className="object-cover pointer-events-none" />
+            <Image src={it.img} alt={it.title} fill sizes="(max-width: 768px) 120px, 280px" quality={55} draggable={false} className="object-cover pointer-events-none" />
           ) : (
-            <div className="w-full h-full grid place-items-center p-2 text-center text-[11px] font-bold text-text-primary bg-text-secondary/15">{it.title}</div>
+            <div className="w-full h-full grid place-items-center p-2 text-center text-[8px] md:text-[11px] font-bold text-text-primary bg-text-secondary/15">{it.title}</div>
           )}
-        </motion.div>
+        </div>
       ))}
       <div className="absolute inset-x-0 bottom-0 top-7 md:top-14 rounded-lg md:rounded-2xl md:backdrop-blur-md bg-background/80 md:bg-background/70 border border-text-secondary/25 p-2 md:p-5 flex items-end justify-between">
         <div>
           <p className="text-base md:text-3xl font-black text-text-primary leading-none">{items.length}</p>
           <p className="text-[9px] md:text-sm font-bold text-text-secondary mt-0.5 md:mt-1">{labels[k]}</p>
         </div>
-        <span className="hidden md:block px-3 py-2 rounded-xl border border-text-secondary/20 text-text-secondary text-xs font-bold">•••</span>
+        <button
+          type="button"
+          aria-label={`Open ${labels[k]} tab`}
+          onClick={(e) => {
+            e.stopPropagation()
+            onExplore(k)
+          }}
+          className="px-1.5 py-0.5 md:px-3 md:py-2 rounded-md md:rounded-xl border border-text-secondary/20 text-text-secondary text-[9px] md:text-xs font-bold hover:bg-text-secondary/10 transition-colors"
+        >
+          •••
+        </button>
       </div>
-      <AnimatePresence>
-        {menu && (
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="absolute right-4 bottom-4 z-20 rounded-xl bg-background border border-text-secondary/20 shadow-xl p-1 text-sm font-semibold [@media(hover:none)]:hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button className="block w-full text-left px-3 py-2 rounded-lg text-text-secondary hover:bg-text-secondary/10" onClick={() => setMenu(false)}>
-              Close folder
-            </button>
-            <button
-              className="block w-full text-left px-3 py-2 rounded-lg text-text-primary hover:bg-text-secondary/10"
-              onClick={() => {
-                setMenu(false)
-                onExplore(k)
-              }}
-            >
-              Explore All {labels[k]}
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   )
 }
@@ -115,7 +92,7 @@ export default function Archive() {
         </div>
       </FadeDown>
 
-      <div className="grid grid-cols-3 gap-3 sm:gap-12 px-4 md:px-12 mb-12 md:mb-20">
+      <div className="grid grid-cols-3 gap-3 sm:gap-12 px-4 md:px-12 pt-8 md:pt-0 mb-12 md:mb-20">
         {(["certificates", "projects", "awards"] as Key[]).map((k) => (
           <Folder key={k} k={k} onExplore={explore} />
         ))}
@@ -135,22 +112,22 @@ export default function Archive() {
           ))}
         </div>
         </div>
-        <div className="relative w-fit max-w-full mx-auto">
+        <div className="relative w-full md:w-fit max-w-full mx-auto">
         {data[tab].length > 1 && (
           <button type="button" aria-label="Previous" onClick={() => scrollList(-1)} className="absolute left-1 md:left-3 top-[34%] -translate-y-1/2 z-10 w-9 h-9 md:w-11 md:h-11 rounded-full bg-background/90 border border-text-secondary/30 text-text-primary grid place-items-center shadow-lg hover:bg-text-primary hover:text-background transition-colors">
             <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg>
           </button>
         )}
-        <div ref={listRef} className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 w-fit max-w-full mx-auto">
+        <div ref={listRef} className="flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 px-[7%] md:px-0 w-full md:w-fit max-w-full mx-auto">
           {data[tab].map((it) => (
             <button
               key={it.title}
               onClick={() => it.img && tab !== "projects" && setZoom(it)}
-              className={`snap-start shrink-0 w-[300px] md:w-[360px] text-left rounded-2xl border border-text-secondary/20 bg-background overflow-hidden hover:border-text-primary/40 transition-colors ${it.img && tab !== "projects" ? "cursor-zoom-in" : "cursor-default"}`}
+              className={`snap-center md:snap-start shrink-0 w-full md:w-[360px] text-left rounded-2xl border border-text-secondary/20 bg-background overflow-hidden hover:border-text-primary/40 transition-colors ${it.img && tab !== "projects" ? "cursor-zoom-in" : "cursor-default"}`}
             >
               <div className="relative aspect-1414/1000 bg-text-secondary/10" onContextMenu={(e) => e.preventDefault()}>
                 {it.img ? (
-                  <Image src={it.img} alt={it.title} fill sizes="360px" draggable={false} className="object-cover pointer-events-none" />
+                  <Image src={it.img} alt={it.title} fill sizes="(max-width: 768px) 300px, 360px" draggable={false} className="object-cover pointer-events-none" />
                 ) : (
                   <div className="absolute inset-0 grid place-items-center p-6 text-center text-xl font-black text-text-primary">{it.title}</div>
                 )}

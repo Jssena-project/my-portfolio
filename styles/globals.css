@@ -33,6 +33,7 @@
 }
 
 @theme {
+  --breakpoint-md: 40rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-thirdary: var(--thirdary);
@@ -179,4 +180,15 @@ html {
 
 .animate-infinite-scroll:hover {
   animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-marquee {
+    animation: marquee 28s linear infinite;
+  }
 }

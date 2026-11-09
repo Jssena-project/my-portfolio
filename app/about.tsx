@@ -17,10 +17,10 @@ export default function About() {
           </div>
         </FadeDown>
 
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 px-6 md:px-12">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-20 px-6 md:px-12">
           
-          <div className="lg:col-span-5 hidden lg:flex flex-col items-center lg:items-center justify-center relative">
-            <div className="w-full max-w-[350px] lg:max-w-[450px] relative">
+          <div className="lg:col-span-5 flex flex-col items-center lg:items-center justify-center relative">
+            <div className="w-full max-w-[200px] sm:max-w-[350px] lg:max-w-[450px] relative">
               <Fade>
                 <div className="relative z-10 p-2 bg-background border border-text-secondary/10 rounded-3xl shadow-2xl overflow-hidden aspect-[4/5] w-full group transition-all duration-500 hover:shadow-[0_20px_40px_-5px_rgb(0,0,0,0.15)] dark:hover:shadow-[0_20px_40px_-5px_rgba(255,255,255,0.05)] hover:-translate-y-1">
                   <Image 
@@ -37,20 +37,20 @@ export default function About() {
           </div>
 
           <div className="lg:col-span-7 flex flex-col justify-center">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
+            <div className="grid grid-cols-2 gap-4 md:gap-16">
               <div className="flex flex-col">
                 <Fade>
-                  <h4 className="text-lg md:text-xl font-bold text-text-primary mb-4 flex items-center border-b border-text-secondary/20 pb-4">Who Am I</h4>
-                  <p className="text-base text-text-secondary leading-relaxed font-medium mb-4">Saya memiliki ketertarikan pada teknologi dan informasi, khususnya dalam memahami bagaimana suatu sistem bekerja dan dimanfaatkan untuk mendukung berbagai aktivitas. Saya senang mengeksplorasi hal-hal baru, mempelajari berbagai pendekatan, serta menemukan cara yang lebih efektif dalam melakukan sesuatu.</p>
-                  <p className="text-base text-text-secondary leading-relaxed font-medium">Rasa ingin tahu tersebut mendorong saya untuk terus memperluas wawasan, mengembangkan kemampuan, dan terbuka terhadap berbagai peluang serta tantangan baru.</p>
+                  <h4 className="text-sm md:text-xl font-bold text-text-primary mb-3 md:mb-4 flex items-center border-b border-text-secondary/20 pb-2 md:pb-4">Who Am I</h4>
+                  <p className="text-[11px] md:text-base text-text-secondary leading-relaxed font-medium mb-4">Saya memiliki ketertarikan pada teknologi dan informasi, khususnya dalam memahami bagaimana suatu sistem bekerja dan dimanfaatkan untuk mendukung berbagai aktivitas. Saya senang mengeksplorasi hal-hal baru, mempelajari berbagai pendekatan, serta menemukan cara yang lebih efektif dalam melakukan sesuatu.</p>
+                  <p className="text-[11px] md:text-base text-text-secondary leading-relaxed font-medium">Rasa ingin tahu tersebut mendorong saya untuk terus memperluas wawasan, mengembangkan kemampuan, dan terbuka terhadap berbagai peluang serta tantangan baru.</p>
                 </Fade>
               </div>
               
               <div className="flex flex-col">
                 <Fade>
-                  <h4 className="text-lg md:text-xl font-bold text-text-primary mb-4 flex items-center border-b border-text-secondary/20 pb-4">My Approach</h4>
-                  <p className="text-base text-text-secondary leading-relaxed font-medium mb-4">Saya mengutamakan pemahaman yang baik terhadap setiap permasalahan sebelum menentukan langkah penyelesaiannya. Dalam bekerja, saya berusaha berpikir secara analitis, memperhatikan detail, dan mempertimbangkan berbagai pendekatan untuk menemukan solusi yang sesuai.</p>
-                  <p className="text-base text-text-secondary leading-relaxed font-medium">Saya juga terbuka terhadap masukan, perubahan, dan hal-hal baru yang dapat membantu meningkatkan kualitas pekerjaan. Kemauan untuk terus belajar dan kemampuan beradaptasi menjadi bagian penting dalam proses pengembangan diri.</p>
+                  <h4 className="text-sm md:text-xl font-bold text-text-primary mb-3 md:mb-4 flex items-center border-b border-text-secondary/20 pb-2 md:pb-4">My Approach</h4>
+                  <p className="text-[11px] md:text-base text-text-secondary leading-relaxed font-medium mb-4">Saya mengutamakan pemahaman yang baik terhadap setiap permasalahan sebelum menentukan langkah penyelesaiannya. Dalam bekerja, saya berusaha berpikir secara analitis, memperhatikan detail, dan mempertimbangkan berbagai pendekatan untuk menemukan solusi yang sesuai.</p>
+                  <p className="text-[11px] md:text-base text-text-secondary leading-relaxed font-medium">Saya juga terbuka terhadap masukan, perubahan, dan hal-hal baru yang dapat membantu meningkatkan kualitas pekerjaan. Kemauan untuk terus belajar dan kemampuan beradaptasi menjadi bagian penting dalam proses pengembangan diri.</p>
                 </Fade>
               </div>
             </div>

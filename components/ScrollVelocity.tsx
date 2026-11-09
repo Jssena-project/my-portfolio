@@ -1,5 +1,6 @@
 "use client"
 import React, { useRef, useLayoutEffect, useEffect, useState } from "react"
+import useDesktop from "@/components/animations/useDesktop"
 import { motion, useScroll, useSpring, useTransform, useMotionValue, useVelocity, useAnimationFrame } from "motion/react"
 
 interface VelocityMapping {
@@ -54,7 +55,7 @@ function useElementWidth<T extends HTMLElement>(ref: React.RefObject<T | null>):
   return width
 }
 
-export const ScrollVelocity: React.FC<ScrollVelocityProps> = ({ scrollContainerRef, texts = [], velocity = 100, className = "", damping = 50, stiffness = 400, numCopies = 6, velocityMapping = { input: [0, 1000], output: [0, 5] }, parallaxClassName, scrollerClassName, parallaxStyle, scrollerStyle }) => {
+const ScrollVelocityJS: React.FC<ScrollVelocityProps> = ({ scrollContainerRef, texts = [], velocity = 100, className = "", damping = 50, stiffness = 400, numCopies = 6, velocityMapping = { input: [0, 1000], output: [0, 5] }, parallaxClassName, scrollerClassName, parallaxStyle, scrollerStyle }) => {
   function VelocityText({ children, baseVelocity = velocity, scrollContainerRef, className = "", damping, stiffness, numCopies, velocityMapping, parallaxClassName, scrollerClassName, parallaxStyle, scrollerStyle }: VelocityTextProps) {
     const baseX = useMotionValue(0)
     const scrollOptions = scrollContainerRef ? { container: scrollContainerRef } : {}
@@ -131,6 +132,27 @@ export const ScrollVelocity: React.FC<ScrollVelocityProps> = ({ scrollContainerR
       ))}
     </section>
   )
+}
+
+const MobileMarquee = ({ texts = [], className = "" }: ScrollVelocityProps) => (
+  <div className="overflow-hidden">
+    <div className={`flex w-max animate-marquee ${className}`}>
+      {[0, 1].map((k) => (
+        <div key={k} className="flex shrink-0 gap-10 pr-10">
+          {[...texts, ...texts].map((t, i) => (
+            <span key={i} className="whitespace-nowrap text-4xl">
+              {t}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+)
+
+export const ScrollVelocity: React.FC<ScrollVelocityProps> = (props) => {
+  const desktop = useDesktop()
+  return desktop ? <ScrollVelocityJS {...props} /> : <MobileMarquee {...props} />
 }
 
 export default ScrollVelocity
