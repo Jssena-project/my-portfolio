@@ -44,21 +44,39 @@ export default function Header() {
   }
 
   useEffect(() => {
-    const sections = document.querySelectorAll("section")
-    const handleScroll = () => {
+    const sections = Array.from(document.querySelectorAll("section"))
+    let metrics: { id: string | null; top: number; height: number }[] = []
+    let ticking = false
+
+    const measure = () => {
+      metrics = sections.map((s) => ({ id: s.getAttribute("id"), top: s.offsetTop, height: s.clientHeight }))
+    }
+    const update = () => {
+      ticking = false
       let current: string | null = ""
-      sections.forEach((section) => {
-        const sectionTop = section.offsetTop
-        const sectionHeight = section.clientHeight
-        if (window.scrollY >= sectionTop - sectionHeight / 3) {
-          current = section.getAttribute("id")
-        }
-      })
+      for (const m of metrics) {
+        if (window.scrollY >= m.top - m.height / 3) current = m.id
+      }
       setActiveSection(current)
     }
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(update)
+      }
+    }
 
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
+    measure()
+    update()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", measure)
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null
+    ro?.observe(document.body)
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", measure)
+      ro?.disconnect()
+    }
   }, [])
 
   if (!mounted) {

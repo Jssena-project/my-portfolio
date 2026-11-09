@@ -27,6 +27,7 @@ export default function Contact() {
 
   // Chatbot State
   const [isOpenChat, setIsOpenChat] = useState(false)
+  const [mapOn, setMapOn] = useState(false)
   const [chatInput, setChatInput] = useState("")
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([])
   const [isChatLoading, setIsChatLoading] = useState(false)
@@ -198,11 +199,17 @@ export default function Contact() {
               </div>
               <iframe
                 src="https://maps.google.com/maps?q=Fakultas%20Ilmu%20Administrasi%20Universitas%20Brawijaya%2C%20Malang&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                className="w-full h-full border-0 grayscale hover:grayscale-0 transition-all duration-700"
+                className={`w-full h-full border-0 grayscale hover:grayscale-0 transition-all duration-700 ${mapOn ? "" : "hidden md:block"}`}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               ></iframe>
+              {!mapOn && (
+                <button type="button" onClick={() => setMapOn(true)} className="md:hidden absolute inset-0 z-20 grid place-items-center gap-1 p-6 text-center bg-text-secondary/10 cursor-pointer">
+                  <span className="text-sm font-bold text-text-primary">📍 Fakultas Ilmu Administrasi, Universitas Brawijaya</span>
+                  <span className="text-xs font-semibold text-text-secondary underline underline-offset-4">Tap to load map</span>
+                </button>
+              )}
             </div>
 
             {/* Social Links Cards */}

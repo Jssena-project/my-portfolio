@@ -38,7 +38,7 @@ export default function Hero() {
             </div>
 
             <div className="max-w-xl mt-4">
-              <p className="text-text-secondary text-base md:text-lg leading-relaxed font-medium">Mahasiswa Administrasi Bisnis Universitas Brawijaya (konsentrasi Sistem Informasi Manajemen) yang terbiasa mengolah data dengan Excel, SQL, dan Power BI, serta berpengalaman di data entry dan koordinasi acara. Siap membantu tim dengan kerja yang rapi, akurat, dan tepat waktu.</p>
+              <p className="text-text-secondary text-base md:text-lg leading-relaxed font-medium">Mahasiswa Program Studi Administrasi Bisnis, Fakultas Ilmu Administrasi, Universitas Brawijaya, dengan konsentrasi Sistem Informasi Manajemen. Memiliki minat pada pengolahan data, analisis informasi, dan pemanfaatan teknologi.</p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 mt-8">
@@ -76,12 +76,12 @@ export default function Hero() {
 
             <div className="relative z-10 p-2 bg-background border border-text-secondary/10 rounded-full shadow-2xl group">
               <div onClick={() => setGray((g) => !g)} className="relative rounded-full overflow-hidden floating cursor-pointer select-none [-webkit-tap-highlight-color:transparent]">
-                <Image src="/images/hero.jpg" alt="Surya Jagad Sasena" width={1200} height={1200} quality={85} sizes="(max-width: 768px) 280px, 400px" draggable={false} className={`rounded-full object-cover object-top aspect-square w-[280px] h-[280px] md:w-[400px] md:h-[400px] ${gray ? "grayscale" : "group-hover:grayscale"} transition-[filter] duration-700 select-none [-webkit-touch-callout:none]`} priority />
+                <Image src="/images/hero.jpg" alt="Surya Jagad Sasena" width={1200} height={1200} quality={85} sizes="(max-width: 768px) 220px, 400px" draggable={false} className={`rounded-full object-cover object-top aspect-square w-[220px] h-[220px] md:w-[400px] md:h-[400px] ${gray ? "grayscale" : "group-hover:grayscale"} transition-[filter] duration-700 select-none [-webkit-touch-callout:none]`} priority />
               </div>
             </div>
 
             {/* Quick Stats redesigned as floating minimal badges */}
-            <div className="relative mt-8 md:mt-0 md:absolute md:-bottom-12 md:-left-12 z-20 flex flex-col gap-3 w-full max-w-[280px] md:w-auto md:max-w-none">
+            <div className="relative mt-8 md:mt-0 md:absolute md:-bottom-12 md:-left-12 z-20 flex flex-col gap-3 w-full max-w-[240px] md:w-auto md:max-w-none">
               {quickStatsList.map((stat, index) => (
                 <div className={`floating flex items-center gap-3 bg-background md:bg-background/90 md:backdrop-blur-md border border-text-secondary/10 p-3 pr-5 rounded-2xl shadow-xl hover:-translate-y-1 transition-transform duration-300 animate-in fade-in slide-in-from-bottom-5`} style={{ animationDelay: `${index * 150}ms` }} key={index}>
                   <div className="bg-text-primary text-background p-2 rounded-xl">{stat.icon}</div>

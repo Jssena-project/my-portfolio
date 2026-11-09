@@ -41,14 +41,16 @@ export default function About() {
               <div className="flex flex-col">
                 <Fade>
                   <h4 className="text-lg md:text-xl font-bold text-text-primary mb-4 flex items-center border-b border-text-secondary/20 pb-4">Who Am I</h4>
-                  <p className="text-base text-text-secondary leading-relaxed font-medium">Saya mahasiswa Administrasi Bisnis di Universitas Brawijaya dengan konsentrasi Sistem Informasi Manajemen. Saya berpengalaman di data entry, dasar-dasar analisis data, dan operasional acara, serta suka membuat website sederhana yang berguna.</p>
+                  <p className="text-base text-text-secondary leading-relaxed font-medium mb-4">Saya memiliki ketertarikan pada teknologi dan informasi, khususnya dalam memahami bagaimana suatu sistem bekerja dan dimanfaatkan untuk mendukung berbagai aktivitas. Saya senang mengeksplorasi hal-hal baru, mempelajari berbagai pendekatan, serta menemukan cara yang lebih efektif dalam melakukan sesuatu.</p>
+                  <p className="text-base text-text-secondary leading-relaxed font-medium">Rasa ingin tahu tersebut mendorong saya untuk terus memperluas wawasan, mengembangkan kemampuan, dan terbuka terhadap berbagai peluang serta tantangan baru.</p>
                 </Fade>
               </div>
               
               <div className="flex flex-col">
                 <Fade>
                   <h4 className="text-lg md:text-xl font-bold text-text-primary mb-4 flex items-center border-b border-text-secondary/20 pb-4">My Approach</h4>
-                  <p className="text-base text-text-secondary leading-relaxed font-medium">Saya berusaha menghasilkan pekerjaan yang akurat, rapi, dan mudah dipahami orang lain, mulai dari spreadsheet yang bersih sampai dashboard yang jelas.</p>
+                  <p className="text-base text-text-secondary leading-relaxed font-medium mb-4">Saya mengutamakan pemahaman yang baik terhadap setiap permasalahan sebelum menentukan langkah penyelesaiannya. Dalam bekerja, saya berusaha berpikir secara analitis, memperhatikan detail, dan mempertimbangkan berbagai pendekatan untuk menemukan solusi yang sesuai.</p>
+                  <p className="text-base text-text-secondary leading-relaxed font-medium">Saya juga terbuka terhadap masukan, perubahan, dan hal-hal baru yang dapat membantu meningkatkan kualitas pekerjaan. Kemauan untuk terus belajar dan kemampuan beradaptasi menjadi bagian penting dalam proses pengembangan diri.</p>
                 </Fade>
               </div>
             </div>
