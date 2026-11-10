@@ -28,7 +28,7 @@ function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
   const [open, setOpen] = useState(false)
   return (
     <div
-      className="relative w-full max-w-[280px] aspect-4/3 mx-auto cursor-pointer select-none [--lift:80%] md:[--lift:40%]"
+      className="relative w-full max-w-[280px] aspect-4/3 max-sm:aspect-square mx-auto cursor-pointer select-none [--lift:55%] md:[--lift:40%]"
       onClick={() => setOpen((o) => !o)}
       onContextMenu={(e) => e.preventDefault()}
     >
@@ -37,7 +37,7 @@ function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
       {items.slice(0, 3).map((it, i) => (
         <div
           key={it.title}
-          className="absolute left-[10%] right-[10%] top-4 md:top-8 bottom-5 md:bottom-10 rounded-md md:rounded-lg overflow-hidden border border-text-secondary/20 bg-background md:shadow-lg transition-transform duration-300 ease-out will-change-transform"
+          className="absolute left-[10%] right-[10%] top-4 md:top-8 bottom-5 md:bottom-10 rounded-md md:rounded-lg overflow-hidden border border-text-secondary/20 bg-background md:shadow-lg transition-transform duration-300 ease-out"
           style={{ transform: open ? `translateY(calc(var(--lift) * -${(1 + i * 0.15).toFixed(2)})) rotate(${(i - 1) * 7}deg)` : "translateY(0%) rotate(0deg) scale(0.96)" }}
         >
           {it.img ? (
@@ -50,7 +50,7 @@ function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
       <div className="absolute inset-x-0 bottom-0 top-7 md:top-14 rounded-lg md:rounded-2xl md:backdrop-blur-md bg-background/80 md:bg-background/70 border border-text-secondary/25 p-2 md:p-5 flex items-end justify-between">
         <div>
           <p className="text-base md:text-3xl font-black text-text-primary leading-none">{items.length}</p>
-          <p className="text-[9px] md:text-sm font-bold text-text-secondary mt-0.5 md:mt-1">{labels[k]}</p>
+          <p className="text-[8px] md:text-sm font-bold text-text-secondary mt-0.5 md:mt-1">{labels[k]}</p>
         </div>
         <button
           type="button"
@@ -61,7 +61,8 @@ function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
           }}
           className="px-1.5 py-0.5 md:px-3 md:py-2 rounded-md md:rounded-xl border border-text-secondary/20 text-text-secondary text-[9px] md:text-xs font-bold hover:bg-text-secondary/10 transition-colors"
         >
-          •••
+          <span className="md:hidden">Open</span>
+          <span className="hidden md:inline">•••</span>
         </button>
       </div>
     </div>

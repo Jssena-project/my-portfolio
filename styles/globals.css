@@ -187,8 +187,6 @@ html {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .animate-marquee {
-    animation: marquee 28s linear infinite;
-  }
+.animate-marquee {
+  animation: marquee 28s linear infinite;
 }

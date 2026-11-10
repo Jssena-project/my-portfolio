@@ -7,6 +7,14 @@ export default function FadeDown({ children, delay = 0, duration = 0.8 }: { chil
   const desktop = useDesktop()
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 })
 
+  if (!desktop) {
+    return (
+      <div ref={ref} className={`transition-[opacity,transform] ease-out ${inView ? "opacity-100 translate-x-0 translate-y-0" : "opacity-0 -translate-y-6"}`} style={{ transitionDuration: `${Math.min(duration, 0.6)}s`, transitionDelay: `${delay}s` }}>
+        {children}
+      </div>
+    )
+  }
+
   return (
     <motion.div 
       ref={ref} 

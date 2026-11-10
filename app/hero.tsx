@@ -81,10 +81,10 @@ export default function Hero() {
             </div>
 
             {/* Quick Stats redesigned as floating minimal badges */}
-            <div className="absolute bottom-1 left-0 md:-bottom-12 md:-left-12 z-20 flex flex-col gap-1 md:gap-3">
+            <div className="absolute -bottom-5 left-0 md:-bottom-12 md:-left-12 z-20 flex flex-col gap-1 md:gap-3">
               {quickStatsList.map((stat, index) => (
                 <div className={`floating flex items-center gap-2 md:gap-3 bg-background md:bg-background/90 md:backdrop-blur-md border border-text-secondary/10 p-1.5 md:p-3 md:pr-5 rounded-lg md:rounded-2xl shadow-xl hover:-translate-y-1 transition-transform duration-300 animate-in fade-in slide-in-from-bottom-5`} style={{ animationDelay: `${index * 150}ms` }} key={index}>
-                  <div className="bg-text-primary text-background p-1 md:p-2 rounded-md md:rounded-xl shrink-0">{stat.icon}</div>
+                  <div className="bg-text-primary text-background w-6 h-6 md:w-auto md:h-auto grid place-items-center md:block p-0 md:p-2 rounded-md md:rounded-xl shrink-0">{stat.icon}</div>
                   <span className="text-[10px] leading-tight md:text-sm md:leading-normal font-semibold text-text-primary whitespace-nowrap">{stat.message}</span>
                 </div>
               ))}
