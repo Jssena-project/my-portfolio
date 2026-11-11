@@ -28,6 +28,24 @@ export default function Contact() {
   // Chatbot State
   const [isOpenChat, setIsOpenChat] = useState(false)
   const [mapOn, setMapOn] = useState(false)
+  const mapRef = useRef<HTMLDivElement>(null)
+
+  // Peta dimuat otomatis saat bagian kontak hampir terlihat, tanpa perlu disentuh.
+  useEffect(() => {
+    const el = mapRef.current
+    if (!el || mapOn) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setMapOn(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: "400px" },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [mapOn])
   const [chatInput, setChatInput] = useState("")
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([])
   const [isChatLoading, setIsChatLoading] = useState(false)
@@ -192,7 +210,7 @@ export default function Contact() {
         <FadeDown delay={0.2}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-sm:grid-cols-2 max-sm:gap-2">
             {/* Google Maps Embed */}
-            <div className="bg-background border border-text-secondary/20 rounded-3xl max-sm:rounded-2xl overflow-hidden h-[400px] lg:h-auto min-h-[400px] max-sm:h-auto max-sm:min-h-[260px] shadow-xl hover:border-text-primary transition-colors duration-500 relative group">
+            <div ref={mapRef} className="bg-background border border-text-secondary/20 rounded-3xl max-sm:rounded-2xl overflow-hidden h-[400px] lg:h-auto min-h-[400px] max-sm:h-auto max-sm:min-h-[260px] shadow-xl hover:border-text-primary transition-colors duration-500 relative group">
               <div className="max-sm:hidden absolute top-4 right-4 z-10 bg-background/90 backdrop-blur-md px-4 py-2 rounded-xl border border-text-secondary/20 shadow-lg pointer-events-none">
                 <p className="text-sm font-bold text-text-primary">📍 Fakultas Ilmu Administrasi</p>
                 <p className="text-xs font-medium text-text-secondary">Universitas Brawijaya, Malang</p>
@@ -204,12 +222,7 @@ export default function Contact() {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               ></iframe>
-              {!mapOn && (
-                <button type="button" onClick={() => setMapOn(true)} className="md:hidden absolute inset-0 z-20 grid place-items-center gap-1 p-3 sm:p-6 text-center bg-text-secondary/10 cursor-pointer">
-                  <span className="text-[11px] sm:text-sm font-bold text-text-primary">📍 Fakultas Ilmu Administrasi, Universitas Brawijaya</span>
-                  <span className="text-[10px] sm:text-xs font-semibold text-text-secondary underline underline-offset-4">Tap to load map</span>
-                </button>
-              )}
+              {!mapOn && <div className="md:hidden absolute inset-0 z-20 bg-text-secondary/10" aria-hidden="true" />}
             </div>
 
             {/* Social Links Cards */}

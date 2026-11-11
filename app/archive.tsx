@@ -59,10 +59,9 @@ function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
             e.stopPropagation()
             onExplore(k)
           }}
-          className="px-1.5 py-0.5 md:px-3 md:py-2 rounded-md md:rounded-xl border border-text-secondary/20 text-text-secondary text-[9px] md:text-xs font-bold hover:bg-text-secondary/10 transition-colors"
+          className="px-1 py-0.5 md:px-3 md:py-2 rounded-md md:rounded-xl border border-text-secondary/20 text-text-secondary text-[8px] md:text-xs font-bold hover:bg-text-secondary/10 transition-colors"
         >
-          <span className="md:hidden">Open</span>
-          <span className="hidden md:inline">•••</span>
+          Open
         </button>
       </div>
     </div>
