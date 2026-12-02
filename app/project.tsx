@@ -303,7 +303,7 @@ export default function Project() {
 const projectList: ProjectItem[] = [
   {
     index: 0,
-    imagePath: "/images/factscope/1-home.jpg",
+    imagePath: "/images/factscope/cover.jpg",
     title: "FactScope",
     shortDescription: "Aplikasi web dan ekstensi browser yang memeriksa pernyataan berisi fakta di video YouTube dan mencocokkannya dengan sumber yang bisa dibuka sendiri.",
     createdAt: "2026",

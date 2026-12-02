@@ -49,7 +49,7 @@ export default function TechStack() {
 }
 
 const techCategories = [
-  { title: "Data & Office", description: "Alat yang saya pakai untuk mengatur, menganalisis, dan menyajikan data.", technologies: [{ name: "Excel" }, { name: "Google Sheets" }, { name: "Word" }, { name: "PowerPoint" }] },
-  { title: "Web", description: "Membuat website yang sederhana dan berguna.", technologies: [{ name: "HTML5", svg: "./icons/html.svg" }, { name: "CSS3", svg: "./icons/css.svg" }, { name: "Next.js", svg: "./icons/nextjs.svg" }, { name: "Apps Script" }] },
-  { title: "Tools & Workflow", description: "Desain, kolaborasi, dan deployment.", technologies: [{ name: "GitHub", svg: "./icons/github.svg" }, { name: "Vercel" }, { name: "Canva" }, { name: "Google Workspace" }] },
+  { title: "Data & Office", description: "Alat yang saya pakai untuk mengatur, menganalisis, dan menyajikan data.", technologies: [{ name: "Excel", svg: "./icons/excel.svg" }, { name: "Google Sheets", svg: "./icons/googlesheets.svg" }, { name: "Word", svg: "./icons/word.svg" }, { name: "PowerPoint", svg: "./icons/powerpoint.svg" }, { name: "Power BI", svg: "./icons/powerbi.svg" }] },
+  { title: "Web", description: "Membuat website yang sederhana dan berguna.", technologies: [{ name: "HTML5", svg: "./icons/html.svg" }, { name: "CSS3", svg: "./icons/css.svg" }, { name: "Next.js", svg: "./icons/nextjs.svg" }, { name: "Apps Script", svg: "./icons/appsscript.svg" }] },
+  { title: "Tools & Workflow", description: "Desain, kolaborasi, dan deployment.", technologies: [{ name: "GitHub", svg: "./icons/github.svg" }, { name: "Vercel", svg: "./icons/vercel.svg" }, { name: "Canva", svg: "./icons/canva.svg" }, { name: "Google Workspace", svg: "./icons/googleworkspace.svg" }] },
 ]

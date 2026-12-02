@@ -10,7 +10,14 @@ type Item = { title: string; sub: string; date?: string; img?: string; imgs?: st
 
 const data: Record<Key, Item[]> = {
   projects: [
-    { title: "FactScope", sub: "AI Fact-Checking Web App & Browser Extension", date: "2026" },
+    { title: "FactScope", sub: "AI Fact-Checking Web App & Browser Extension", date: "2026", img: "/images/factscope/cover.jpg", imgs: [
+      "/images/factscope/1-home.jpg",
+      "/images/factscope/2-input.jpg",
+      "/images/factscope/3-how-it-works.jpg",
+      "/images/factscope/4-extension.jpg",
+      "/images/factscope/extension-popup.jpg",
+      "/images/factscope/5-feedback.jpg",
+    ] },
   ],
   certificates: [
     { title: "Bootcamp Data Analyst", sub: "Karirnex by PT Ebiz Karisma Internasional, Intermediate", date: "2, 4, 7 & 9 Sep 2026", img: "/images/certs/karirnex.jpg", imgs: ["/images/certs/karirnex.jpg", "/images/certs/karirnex-2.jpg"] },
@@ -66,8 +73,8 @@ export default function Archive() {
           {data[tab].map((it) => (
             <button
               key={it.title}
-              onClick={() => it.img && tab !== "projects" && setZoom(it)}
-              className={`snap-center md:snap-start shrink-0 w-full md:w-[360px] text-left rounded-2xl border border-text-secondary/20 bg-background overflow-hidden hover:border-text-primary/40 transition-colors ${it.img && tab !== "projects" ? "cursor-zoom-in" : "cursor-default"}`}
+              onClick={() => it.img && setZoom(it)}
+              className={`snap-center md:snap-start shrink-0 w-full md:w-[360px] text-left rounded-2xl border border-text-secondary/20 bg-background overflow-hidden hover:border-text-primary/40 transition-colors ${it.img ? "cursor-zoom-in" : "cursor-default"}`}
             >
               <div className="relative aspect-1414/1000 bg-text-secondary/10" onContextMenu={(e) => e.preventDefault()}>
                 {it.img ? (
