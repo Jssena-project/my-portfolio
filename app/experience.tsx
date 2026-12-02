@@ -31,13 +31,19 @@ const experiences: ExperienceItem[] = [
 ]
 
 const courses: ExperienceItem[] = [
-  { id: 11, company: "Karirnex by PT Ebiz Karisma Internasional", role: "Data Analyst Bootcamp", date: "2, 4, 7 & 9 Sep 2026", description: [
+  { id: 11, company: "Karirnex by PT Ebiz Karisma Internasional", role: "Data Analyst Bootcamp", date: "2 - 9 Sep 2026", description: [
       "Completed a 15-hour online bootcamp with an Intermediate predicate.",
       "Covered data formatting and cleansing, SQL with Google BigQuery, Python with Google Colab, and dashboards with Power BI.",
       "Included a 3-hour mini project.",
     ], skills: ["SQL", "Python", "Power BI"] },
-  { id: 13, company: "Digital Skola", role: "Data Entry Bootcamp", date: "Bootcamp", description: "Practiced fast, accurate data entry and data handling workflows.", skills: ["Data Entry", "Excel"] },
-  { id: 14, company: "Rakamin Academy in collaboration with Kimia Farma", role: "Big Data Analytics Project Based Internship Program", date: "Internship", description: [
+  { id: 13, company: "Digital Skola", role: "Short Course Data Entry Specialist Batch 18", date: "3 - 10 Nov 2026", description: [
+      "Completed four learning topics: Introduction to Data Entry, Excel Basic Formula, Excel Advanced Formula, and a Final Project Presentation.",
+      "Cleaned and organized raw data in Excel, including converting salary text into numbers with VALUE and SUBSTITUTE, and limiting a Status column to a dropdown list with Data Validation.",
+      "Built automatic summaries for an employee dataset using IF, COUNTIFS, and AVERAGEIFS, such as active headcount by salary category, gender, and position.",
+      "Produced a November sales report for a retail case study (UrbanWear) from more than 800 transactions, covering revenue by city, top 5 stores, category share, top 10 products, and popular sizes, using SUMIFS formulas and charts.",
+      "Documented each assignment as a PDF presentation with step-by-step formulas, result screenshots, and key insights.",
+    ], skills: ["Data Entry", "Excel", "Data Cleaning", "Reporting"] },
+  { id: 14, company: "Rakamin Academy in collaboration with Kimia Farma", role: "Big Data Analytics Project Based Internship Program", date: "9 Nov 2026 - 7 Dec 2026", description: [
       "Analyzed real Kimia Farma pharmaceutical sales data to identify trends and evaluate performance across branches and periods.",
       "Presented the results as a sales dashboard with business recommendations in the final project.",
     ], skills: ["Data Analysis", "Dashboard", "Business Insight"] },

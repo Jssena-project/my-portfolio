@@ -24,7 +24,7 @@ type ProjectItem = {
 
 function Cover({ project }: { project: ProjectItem }) {
   if (project.imagePath) {
-    return <Image src={project.imagePath} alt={project.title} fill className="object-cover transition-all duration-700 group-hover:scale-105" />
+    return <Image src={project.imagePath} alt={project.title} fill quality={92} sizes="(max-width: 1024px) 85vw, 400px" className="object-cover transition-all duration-700 group-hover:scale-105" />
   }
   return (
     <div className="absolute inset-0 grid place-items-center text-center px-6">
@@ -38,6 +38,7 @@ function Cover({ project }: { project: ProjectItem }) {
 
 function ProjectCard({ project, onOpen }: { project: ProjectItem; onOpen: (i: number) => void }) {
   return (
+    <div className="h-full cursor-pointer" onClick={() => onOpen(project.index)}>
     <GlareHover className="group flex flex-col h-full bg-background border border-text-secondary/20 hover:border-text-primary/50 rounded-xl overflow-hidden transition-all duration-500 shadow-sm hover:shadow-2xl">
       <div className="relative overflow-hidden aspect-[16/10] bg-text-secondary/5 border-b border-text-secondary/10 cursor-pointer" onClick={() => onOpen(project.index)}>
         <Cover project={project} />
@@ -70,7 +71,7 @@ function ProjectCard({ project, onOpen }: { project: ProjectItem; onOpen: (i: nu
           </button>
 
           {project.liveDemoUrl && (
-            <a href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Buka website ${project.title}`} className="p-2 border border-text-secondary/20 rounded-full text-text-secondary hover:text-background hover:bg-text-primary hover:border-text-primary transition-all duration-300">
+            <a href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Buka website ${project.title}`} onClick={(e) => e.stopPropagation()} className="p-2 border border-text-secondary/20 rounded-full text-text-secondary hover:text-background hover:bg-text-primary hover:border-text-primary transition-all duration-300">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
@@ -79,6 +80,7 @@ function ProjectCard({ project, onOpen }: { project: ProjectItem; onOpen: (i: nu
         </div>
       </div>
     </GlareHover>
+    </div>
   )
 }
 
@@ -97,7 +99,6 @@ function ShotCarousel({ shots, title }: { shots: Shot[]; title: string }) {
             <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-text-secondary/20 bg-text-secondary/5">
               <Image src={s.src} alt={`${title}, ${s.caption}`} fill sizes="(max-width: 768px) 90vw, 700px" draggable={false} className="object-cover object-top pointer-events-none" />
             </div>
-            <figcaption className="mt-3 text-xs font-bold tracking-widest text-text-secondary uppercase">{s.caption}</figcaption>
           </figure>
         ))}
       </div>
@@ -228,25 +229,17 @@ export default function Project() {
 
                   <div>
                     <span className="text-xs font-bold tracking-widest text-text-secondary uppercase block mb-5">Key Features</span>
-                    <ul className="space-y-3">
+                    <ul className="list-disc pl-5 space-y-2 text-base text-text-secondary font-medium leading-relaxed marker:text-text-secondary/60">
                       {activeProject.features.map((feature, i) => (
-                        <li key={i} className="flex items-start bg-thirdary/50 p-4 rounded-xl border border-text-secondary/5">
-                          <span className="text-text-primary mr-3 font-black">&rarr;</span>
-                          <span className="text-sm font-bold text-text-primary leading-relaxed">{feature}</span>
-                        </li>
+                        <li key={i}>{feature}</li>
                       ))}
                     </ul>
                   </div>
                 </div>
 
                 {/* Modal Footer */}
-                {(activeProject.liveDemoUrl || activeProject.githubUrl || activeProject.isPrivateRepo) && (
+                {(activeProject.githubUrl || activeProject.isPrivateRepo) && (
                   <div className="p-6 border-t border-text-secondary/10 flex flex-col sm:flex-row gap-4 bg-background">
-                    {activeProject.liveDemoUrl && (
-                      <a href={activeProject.liveDemoUrl} target="_blank" rel="noopener noreferrer" className="flex-1 text-center font-bold text-sm tracking-widest uppercase bg-text-primary text-background py-4 rounded-xl hover:-translate-y-1 transition-transform duration-300">
-                        Live Demo
-                      </a>
-                    )}
                     {activeProject.isPrivateRepo ? (
                       <button disabled className="flex-1 flex justify-center items-center gap-2 text-center font-bold text-sm tracking-widest uppercase border-2 border-text-secondary/20 text-text-secondary opacity-50 cursor-not-allowed py-4 rounded-xl">
                         Source Code
@@ -275,7 +268,7 @@ export default function Project() {
 const projectList: ProjectItem[] = [
   {
     index: 0,
-    imagePath: "/images/factscope/cover.jpg",
+    imagePath: "/images/factscope/cover-card.jpg",
     title: "FactScope",
     shortDescription: "Aplikasi web dan ekstensi browser yang memeriksa pernyataan berisi fakta di video YouTube dan mencocokkannya dengan sumber yang bisa dibuka sendiri.",
     createdAt: "2026",
@@ -299,7 +292,7 @@ const projectList: ProjectItem[] = [
       "Bisa memeriksa teks yang ditempel, untuk video tanpa subtitle",
       "Bisa dipakai di HP dan laptop, serta dipasang sebagai aplikasi (PWA)",
     ],
-    tech: ["JavaScript", "Node.js", "Vercel Serverless", "Chrome Extension (MV3)", "LLM API", "Web Search API", "PWA"],
+    tech: ["JavaScript", "Node.js", "Chrome Extension (MV3)", "LLM API", "Web Search API", "PWA"],
     githubUrl: "",
     liveDemoUrl: "https://fact-scope-nu.vercel.app/", // ganti dengan domain barumu di sini
     isPrivateRepo: false,

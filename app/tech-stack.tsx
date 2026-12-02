@@ -51,5 +51,5 @@ export default function TechStack() {
 const techCategories = [
   { title: "Data & Office", description: "Alat yang saya pakai untuk mengatur, menganalisis, dan menyajikan data.", technologies: [{ name: "Excel", svg: "./icons/excel.png" }, { name: "Google Sheets", svg: "./icons/googlesheets.png" }, { name: "Word", svg: "./icons/word.png" }, { name: "PowerPoint", svg: "./icons/powerpoint.png" }, { name: "Power BI", svg: "./icons/powerbi.svg" }] },
   { title: "Web", description: "Membuat website yang sederhana dan berguna.", technologies: [{ name: "HTML5", svg: "./icons/html.svg" }, { name: "CSS3", svg: "./icons/css.svg" }, { name: "Next.js", svg: "./icons/nextjs.svg" }, { name: "Apps Script", svg: "./icons/appsscript.png" }] },
-  { title: "Tools & Workflow", description: "Desain, kolaborasi, dan deployment.", technologies: [{ name: "GitHub", svg: "./icons/github.svg" }, { name: "Vercel", svg: "./icons/vercel.svg" }, { name: "Canva", svg: "./icons/canva.png" }, { name: "Google Workspace", svg: "./icons/googleworkspace.svg" }] },
+  { title: "Tools & Workflow", description: "Desain dan kolaborasi.", technologies: [{ name: "GitHub", svg: "./icons/github.svg" }, { name: "Canva", svg: "./icons/canva.png" }] },
 ]
