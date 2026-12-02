@@ -13,11 +13,8 @@ type ProjectItem = {
   title: string
   shortDescription: string
   createdAt: string
-  summary: string
-  principle: string
-  steps: { title: string; desc: string }[]
+  intro: string[]
   features: string[]
-  engineering: { title: string; desc: string }[]
   screenshots: Shot[]
   tech: string[]
   githubUrl: string
@@ -42,7 +39,7 @@ function Cover({ project }: { project: ProjectItem }) {
 function ProjectCard({ project, onOpen }: { project: ProjectItem; onOpen: (i: number) => void }) {
   return (
     <GlareHover className="group flex flex-col h-full bg-background border border-text-secondary/20 hover:border-text-primary/50 rounded-xl overflow-hidden transition-all duration-500 shadow-sm hover:shadow-2xl">
-      <div className="relative overflow-hidden aspect-[16/10] bg-text-secondary/5 border-b border-text-secondary/10">
+      <div className="relative overflow-hidden aspect-[16/10] bg-text-secondary/5 border-b border-text-secondary/10 cursor-pointer" onClick={() => onOpen(project.index)}>
         <Cover project={project} />
 
         {/* Tech Stack Overlay */}
@@ -61,7 +58,7 @@ function ProjectCard({ project, onOpen }: { project: ProjectItem; onOpen: (i: nu
         <div className="absolute top-0 right-6 -translate-y-1/2 bg-background border border-text-secondary/20 px-3 py-1 rounded-full text-[10px] font-bold tracking-widest text-text-secondary shadow-sm">{String(project.index + 1).padStart(2, "0")}</div>
 
         <div className="flex justify-between items-start mb-4">
-          <h4 className="text-2xl font-black text-text-primary tracking-tight leading-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-text-primary group-hover:to-text-secondary transition-all duration-500">{project.title}</h4>
+          <h4 onClick={() => onOpen(project.index)} className="cursor-pointer text-2xl font-black text-text-primary tracking-tight leading-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-text-primary group-hover:to-text-secondary transition-all duration-500">{project.title}</h4>
         </div>
 
         <p className="text-sm text-text-secondary font-medium leading-relaxed mb-8 flex-grow line-clamp-3">{project.shortDescription}</p>
@@ -73,7 +70,7 @@ function ProjectCard({ project, onOpen }: { project: ProjectItem; onOpen: (i: nu
           </button>
 
           {project.liveDemoUrl && (
-            <a href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" className="p-2 border border-text-secondary/20 rounded-full text-text-secondary hover:text-background hover:bg-text-primary hover:border-text-primary transition-all duration-300">
+            <a href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Buka website ${project.title}`} className="p-2 border border-text-secondary/20 rounded-full text-text-secondary hover:text-background hover:bg-text-primary hover:border-text-primary transition-all duration-300">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
@@ -203,7 +200,14 @@ export default function Project() {
                 <div className="p-6 md:p-8 overflow-y-auto flex-grow custom-scrollbar">
                   {activeProject.screenshots.length > 0 && <ShotCarousel shots={activeProject.screenshots} title={activeProject.title} />}
 
-                  <p className="text-base text-text-secondary font-medium leading-relaxed mb-10">{activeProject.summary}</p>
+                  <div className="mb-10">
+                    <span className="text-xs font-bold tracking-widest text-text-secondary uppercase block mb-4">Tentang Proyek</span>
+                    <div className="space-y-4">
+                      {activeProject.intro.map((para, i) => (
+                        <p key={i} className="text-base text-text-secondary font-medium leading-relaxed">{para}</p>
+                      ))}
+                    </div>
+                  </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-10 pb-8 border-b border-text-secondary/10">
                     <div>
@@ -222,7 +226,7 @@ export default function Project() {
                     </div>
                   </div>
 
-                  <div className="mb-10">
+                  <div>
                     <span className="text-xs font-bold tracking-widest text-text-secondary uppercase block mb-5">Key Features</span>
                     <ul className="space-y-3">
                       {activeProject.features.map((feature, i) => (
@@ -232,38 +236,6 @@ export default function Project() {
                         </li>
                       ))}
                     </ul>
-                  </div>
-
-                  <div className="mb-10">
-                    <span className="text-xs font-bold tracking-widest text-text-secondary uppercase block mb-5">Cara Kerja</span>
-                    <ol className="space-y-5">
-                      {activeProject.steps.map((s, i) => (
-                        <li key={s.title} className="flex gap-4">
-                          <span className="text-sm font-black text-text-primary tabular-nums pt-0.5">{String(i + 1).padStart(2, "0")}</span>
-                          <div>
-                            <p className="font-bold text-text-primary">{s.title}</p>
-                            <p className="text-sm text-text-secondary font-medium leading-relaxed mt-1">{s.desc}</p>
-                          </div>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-
-                  <div className="mb-10">
-                    <span className="text-xs font-bold tracking-widest text-text-secondary uppercase block mb-5">Keputusan Teknis</span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {activeProject.engineering.map((e) => (
-                        <div key={e.title} className="p-4 rounded-xl border border-text-secondary/20">
-                          <p className="font-bold text-text-primary text-sm">{e.title}</p>
-                          <p className="text-sm text-text-secondary font-medium leading-relaxed mt-2">{e.desc}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <span className="text-xs font-bold tracking-widest text-text-secondary uppercase block mb-3">Prinsip</span>
-                    <p className="text-sm text-text-secondary font-medium leading-relaxed">{activeProject.principle}</p>
                   </div>
                 </div>
 
@@ -307,8 +279,10 @@ const projectList: ProjectItem[] = [
     title: "FactScope",
     shortDescription: "Aplikasi web dan ekstensi browser yang memeriksa pernyataan berisi fakta di video YouTube dan mencocokkannya dengan sumber yang bisa dibuka sendiri.",
     createdAt: "2026",
-    summary: "Video YouTube penuh pernyataan berisi angka, data, dan kejadian yang sulit dicek sambil menonton. FactScope mengubahnya menjadi satu langkah: tempel tautan, lalu baca hasil pemeriksaannya, atau pakai ekstensi untuk memeriksa langsung di halaman YouTube.",
-    principle: "FactScope tidak memberi vonis benar atau salah. Ia menunjukkan apa kata sumber yang ditemukan dan menandai apakah penilaiannya berasal dari AI atau hanya daftar sumber terkait, sehingga pengguna yang menilai.",
+    intro: [
+      "FactScope adalah website dan ekstensi browser untuk memeriksa fakta di video YouTube. Pengguna cukup menempel tautan video, lalu FactScope mencari pernyataan berisi angka, data, atau kejadian dan mencocokkannya dengan sumber yang bisa dibuka sendiri.",
+      "Tujuannya membantu penonton tidak langsung percaya pada ucapan di video. Setiap pernyataan diberi label sesuai, berbeda, atau belum bisa dipastikan, lengkap dengan tautan sumbernya. FactScope tidak memberi vonis benar atau salah, penontonlah yang menilai.",
+    ],
     screenshots: [
       { src: "/images/factscope/1-home.jpg", caption: "Halaman utama dan tiga label hasil" },
       { src: "/images/factscope/2-input.jpg", caption: "Tempel tautan video lalu periksa" },
@@ -316,12 +290,6 @@ const projectList: ProjectItem[] = [
       { src: "/images/factscope/4-extension.jpg", caption: "Pemasangan ekstensi browser" },
       { src: "/images/factscope/extension-popup.jpg", caption: "Panel ekstensi di halaman YouTube" },
       { src: "/images/factscope/5-feedback.jpg", caption: "Form laporan bug dan saran" },
-    ],
-    steps: [
-      { title: "Ambil transkrip", desc: "Pengguna menempel tautan video, atau ekstensi mengambil transkrip langsung dari halaman YouTube." },
-      { title: "Pilih klaim", desc: "Aturan sederhana tanpa AI memilih kalimat berisi angka, persen, tahun, lembaga, atau kata seperti penelitian dan menurut, lalu membuang opini, sapaan, dan promosi." },
-      { title: "Pahami dan cari bukti", desc: "AI membaca kalimat bersama konteks dan judul video, lalu bukti dicari di web. Sumber resmi, media besar, dan situs cek fakta diberi peringkat lebih tinggi." },
-      { title: "Nilai dari bukti", desc: "AI menilai klaim hanya dari cuplikan bukti: sesuai, berbeda, atau belum bisa dipastikan, lengkap dengan tautan sumber." },
     ],
     features: [
       "Menyaring pernyataan berisi fakta dari transkrip video",
@@ -331,16 +299,9 @@ const projectList: ProjectItem[] = [
       "Bisa memeriksa teks yang ditempel, untuk video tanpa subtitle",
       "Bisa dipakai di HP dan laptop, serta dipasang sebagai aplikasi (PWA)",
     ],
-    engineering: [
-      { title: "Hemat kuota", desc: "Pemilihan klaim memakai aturan, jadi AI hanya dipakai untuk memahami dan menilai, dengan sekitar 1 sampai 2 ribu token per klaim." },
-      { title: "Tidak menebak", desc: "Tanpa AI aktif, semua klaim ditandai belum bisa dipastikan beserta sumber terkait, karena kecocokan kata saja bisa menyesatkan." },
-      { title: "Tahan batas kuota", desc: "Beberapa penyedia LLM gratis dirotasi otomatis saat satu penyedia kena batas (429), dan pencarian punya jalur cadangan tanpa key." },
-      { title: "Cache dan peringkat sumber", desc: "Satu video cukup dianalisis sekali untuk semua pengguna, dan sumber diperingkat berdasarkan tingkat kepercayaannya." },
-      { title: "Teruji otomatis", desc: "Rangkaian tes berjalan offline, tanpa internet dan tanpa key, untuk memastikan logika pemilihan klaim, pencarian, dan penilaian." },
-    ],
     tech: ["JavaScript", "Node.js", "Vercel Serverless", "Chrome Extension (MV3)", "LLM API", "Web Search API", "PWA"],
     githubUrl: "",
-    liveDemoUrl: "",
+    liveDemoUrl: "https://fact-scope-nu.vercel.app/", // ganti dengan domain barumu di sini
     isPrivateRepo: false,
   },
 ]
