@@ -23,9 +23,11 @@ const experiences: ExperienceItem[] = [
       "Coordinated with cross-division committees throughout preparation and execution.",
     ], skills: ["Zoom", "Operations", "Event Support"] },
   { id: 2, company: "Lingkarpreneur", role: "Creative Income Staff", date: "Jul 2026 - Oct 2026", description: [
-      "Raised program funds through danusan (food and merchandise sales) and event booth sales.",
-      "Responsible for handy-talkie (HT) communications at the final event to keep committee coordination running smoothly.",
-    ], skills: ["Fundraising", "Sales", "Communication"] },
+      "Raised funds for the program by selling self-produced RAJA Brawijaya merchandise and running food fundraising (danusan) sales, working steadily until the committee reached its funding target.",
+      "Supported the final event, a business plan competition that brought together student entrepreneurs and a panel of judges.",
+      "Welcomed and received guests, arranged event supplies and materials, and served refreshments to participants and judges.",
+      "Kept committee coordination smooth through handy-talkie (HT) communication during the event.",
+    ], skills: ["Fundraising", "Sales", "Guest Relations", "Event Support"] },
 ]
 
 const courses: ExperienceItem[] = [
