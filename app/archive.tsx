@@ -10,63 +10,18 @@ type Item = { title: string; sub: string; date?: string; img?: string; imgs?: st
 
 const data: Record<Key, Item[]> = {
   projects: [
-    { title: "Stock Discord Bot", sub: "Discord Bot", img: "/images/stockbot.jpg" },
-    { title: "AI Excel Assistant", sub: "AI, Excel", img: "/images/excelai.jpg" },
-    { title: "Finance Notes Website", sub: "Web", img: "/images/finance.jpg" },
+    { title: "FactScope", sub: "AI Fact-Checking Web App & Browser Extension", date: "2026" },
   ],
   certificates: [
     { title: "Bootcamp Data Analyst", sub: "Karirnex by PT Ebiz Karisma Internasional, Intermediate", date: "2, 4, 7 & 9 Sep 2026", img: "/images/certs/karirnex.jpg", imgs: ["/images/certs/karirnex.jpg", "/images/certs/karirnex-2.jpg"] },
+    { title: "Staff Operation, 15th English Parade", sub: "Universitas Brawijaya", date: "Apr - May 2025", img: "/images/certs/english-parade.jpg" },
+    { title: "Introduction to MS Excel", sub: "Simplilearn SkillUP", date: "6 Nov 2026", img: "/images/certs/introduction-excel.jpg" },
+    { title: "Excel Automation using ChatGPT", sub: "Simplilearn SkillUP", date: "6 Nov 2026", img: "/images/certs/excel-automation-chatgpt.jpg" },
     { title: "Excel Dashboard for Beginners", sub: "Simplilearn SkillUP", date: "6 Nov 2026", img: "/images/certs/excel-dashboard.jpg" },
-    { title: "Data Analyst Course", sub: "RevoU", date: "Ongoing" },
   ],
   awards: [{ title: "Finalist, Semar Entrepreneur 2026", sub: "Business Model Canvas Competition, BEM Universitas Sebelas Maret, 4th Place", date: "2026", img: "/images/certs/semar-finalis.jpg" }],
 }
 const labels: Record<Key, string> = { projects: "Projects", certificates: "Certificates", awards: "Awards" }
-
-function Folder({ k, onExplore }: { k: Key; onExplore: (k: Key) => void }) {
-  const items = data[k]
-  const [open, setOpen] = useState(false)
-  return (
-    <div
-      className="relative w-full max-w-[280px] aspect-4/3 max-sm:aspect-square mx-auto cursor-pointer select-none [--lift:55%] md:[--lift:40%]"
-      onClick={() => setOpen((o) => !o)}
-      onContextMenu={(e) => e.preventDefault()}
-    >
-      <div className="absolute left-0 top-0 h-4 md:h-10 w-2/5 rounded-t-lg md:rounded-t-2xl bg-text-secondary/10 border border-b-0 border-text-secondary/20" />
-      <div className="absolute inset-x-0 bottom-0 top-3 md:top-6 rounded-lg md:rounded-2xl rounded-tl-none bg-text-secondary/10 border border-text-secondary/20" />
-      {items.slice(0, 3).map((it, i) => (
-        <div
-          key={it.title}
-          className="absolute left-[10%] right-[10%] top-4 md:top-8 bottom-5 md:bottom-10 rounded-md md:rounded-lg overflow-hidden border border-text-secondary/20 bg-background md:shadow-lg transition-transform duration-300 ease-out"
-          style={{ transform: open ? `translateY(calc(var(--lift) * -${(1 + i * 0.15).toFixed(2)})) rotate(${(i - 1) * 7}deg)` : "translateY(0%) rotate(0deg) scale(0.96)" }}
-        >
-          {it.img ? (
-            <Image src={it.img} alt={it.title} fill sizes="(max-width: 768px) 120px, 280px" quality={55} draggable={false} className="object-cover pointer-events-none" />
-          ) : (
-            <div className="w-full h-full grid place-items-center p-2 text-center text-[8px] md:text-[11px] font-bold text-text-primary bg-text-secondary/15">{it.title}</div>
-          )}
-        </div>
-      ))}
-      <div className="absolute inset-x-0 bottom-0 top-7 md:top-14 rounded-lg md:rounded-2xl md:backdrop-blur-md bg-background/80 md:bg-background/70 border border-text-secondary/25 p-2 md:p-5 flex items-end justify-between">
-        <div>
-          <p className="text-base md:text-3xl font-black text-text-primary leading-none">{items.length}</p>
-          <p className="text-[8px] md:text-sm font-bold text-text-secondary mt-0.5 md:mt-1">{labels[k]}</p>
-        </div>
-        <button
-          type="button"
-          aria-label={`Open ${labels[k]} tab`}
-          onClick={(e) => {
-            e.stopPropagation()
-            onExplore(k)
-          }}
-          className="px-1 py-0.5 md:px-3 md:py-2 rounded-md md:rounded-xl border border-text-secondary/20 text-text-secondary text-[8px] md:text-xs font-bold hover:bg-text-secondary/10 transition-colors"
-        >
-          Open
-        </button>
-      </div>
-    </div>
-  )
-}
 
 export default function Archive() {
   const [tab, setTab] = useState<Key>("certificates")
@@ -77,26 +32,14 @@ export default function Archive() {
     if (el) el.scrollBy({ left: dir * Math.max(280, el.clientWidth * 0.8), behavior: "smooth" })
   }
 
-  const explore = (k: Key) => {
-    setTab(k)
-    document.getElementById("archive-list")?.scrollIntoView({ behavior: "smooth", block: "center" })
-  }
-
   return (
     <section id="archive" className="w-full max-w-7xl mx-auto py-16 md:py-32 cursor-default bg-background relative border-t border-text-secondary/10 overflow-hidden">
       <FadeDown>
         <div className="max-w-7xl mx-auto px-6 md:px-12 mb-10 md:mb-16 w-full text-left">
           <h2 className="text-sm font-bold tracking-[0.2em] text-text-secondary uppercase mb-4">Archive</h2>
           <h3 className="text-4xl md:text-5xl lg:text-6xl font-black text-text-primary tracking-tighter">Certificates, Projects & Awards</h3>
-          <p className="mt-4 text-text-secondary font-medium max-w-xl">Arahkan kursor ke folder untuk melihat isinya. Klik untuk membuka menu, atau klik dua kali untuk langsung melihat semuanya.</p>
         </div>
       </FadeDown>
-
-      <div className="grid grid-cols-3 gap-3 sm:gap-12 px-4 md:px-12 pt-8 md:pt-0 mb-12 md:mb-20">
-        {(["certificates", "projects", "awards"] as Key[]).map((k) => (
-          <Folder key={k} k={k} onExplore={explore} />
-        ))}
-      </div>
 
       <div id="archive-list" className="px-6 md:px-12">
         <div className="flex justify-center mb-8">

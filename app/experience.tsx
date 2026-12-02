@@ -21,8 +21,11 @@ const experiences: ExperienceItem[] = [
       "Managed the operational and logistical needs of the event.",
       "Served as the Zoom administrator, setting up and managing the Zoom sessions so the online program ran smoothly.",
       "Coordinated with cross-division committees throughout preparation and execution.",
-    ], skills: ["Zoom", "Operations", "Event Support"], certificate: "/images/certs/english-parade.jpg" },
-  { id: 2, company: "Lingkarpreneur", role: "Staff Creative", date: "Committee", description: "Handled creative and content needs for entrepreneurship activities.", skills: ["Creative", "Content"] },
+    ], skills: ["Zoom", "Operations", "Event Support"] },
+  { id: 2, company: "Lingkarpreneur", role: "Creative Income Staff", date: "Jul 2026 - Oct 2026", description: [
+      "Raised program funds through danusan (food and merchandise sales) and event booth sales.",
+      "Responsible for handy-talkie (HT) communications at the final event to keep committee coordination running smoothly.",
+    ], skills: ["Fundraising", "Sales", "Communication"] },
 ]
 
 const courses: ExperienceItem[] = [
@@ -30,10 +33,12 @@ const courses: ExperienceItem[] = [
       "Completed a 15-hour online bootcamp with an Intermediate predicate.",
       "Covered data formatting and cleansing, SQL with Google BigQuery, Python with Google Colab, and dashboards with Power BI.",
       "Included a 3-hour mini project.",
-    ], skills: ["SQL", "Python", "Power BI"], certificate: ["/images/certs/karirnex.jpg", "/images/certs/karirnex-2.jpg"] },
-  { id: 12, company: "RevoU", role: "Data Analyst Course", date: "Ongoing", description: "Currently learning the fundamentals of analyzing data to support business decisions.", skills: ["Data Analysis", "Business"] },
+    ], skills: ["SQL", "Python", "Power BI"] },
   { id: 13, company: "Digital Skola", role: "Data Entry Bootcamp", date: "Bootcamp", description: "Practiced fast, accurate data entry and data handling workflows.", skills: ["Data Entry", "Excel"] },
-  { id: 14, company: "Rakamin", role: "Internship Program", date: "Internship", description: "Worked through a hands-on, case-based internship program using real business data.", skills: ["Data", "Case Study"] },
+  { id: 14, company: "Rakamin Academy in collaboration with Kimia Farma", role: "Big Data Analytics Project Based Internship Program", date: "Internship", description: [
+      "Analyzed real Kimia Farma pharmaceutical sales data to identify trends and evaluate performance across branches and periods.",
+      "Presented the results as a sales dashboard with business recommendations in the final project.",
+    ], skills: ["Data Analysis", "Dashboard", "Business Insight"] },
 ]
 
 function ExperienceBlock({ id, kicker, title, items, tight }: { id: string; kicker: string; title: string; items: ExperienceItem[]; tight?: boolean }) {
